@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101411">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23B7F36B'/%3E%3Cpath d='M12 6v12M6 12h12' stroke='%23101411' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>Fit Plus | ابزارهای هوشمند تناسب اندام</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101411;--card:#1B211D;--ac:#B7F36B;--tx:#F5F7F3;--t2:#A5ADA4;--bd:#2A322C;--er:#ff7a6b;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,system-ui,sans-serif;min-height:var(--vh,100%)}
+#app{max-width:520px;margin:0 auto;padding:16px 16px calc(92px + env(safe-area-inset-bottom,0px));padding-top:calc(16px + env(safe-area-inset-top,0px));animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+button{font-family:inherit;cursor:pointer}
+.logo{display:flex;align-items:center;gap:12px;margin:8px 0 22px}
+.mark{width:46px;height:46px;border-radius:14px;background:var(--ac);display:grid;place-items:center}
+.mark svg{width:26px;height:26px;stroke:#101411}
+.logo h1{margin:0;font-size:22px;letter-spacing:.5px}.logo p{margin:2px 0 0;color:var(--t2);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;text-align:right;color:var(--tx);display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 14px #0004;transition:transform .15s,border-color .15s}
+.card:active{transform:scale(.97);border-color:var(--ac)}
+.card b{font-size:15px}.card span{color:var(--t2);font-size:12px;line-height:1.6}
+.ico{width:40px;height:40px;border-radius:12px;background:#B7F36B1a;display:grid;place-items:center;margin-bottom:4px}
+svg{width:22px;height:22px;fill:none;stroke:var(--ac);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+a{color:var(--ac)}
+.tm{font-size:56px;font-weight:700;color:var(--ac);line-height:1.2;font-variant-numeric:tabular-nums}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden;margin:14px 0}.bar i{display:block;height:100%;background:var(--ac);width:0}
+.act button:disabled{opacity:.4}
+#tb{position:fixed;inset:auto 0 0 0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+#tb button{flex:1;background:none;border:0;color:var(--t2);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;padding:4px}
+#tb button.on{color:var(--ac)}#tb svg{stroke:currentColor}
+:root.lt{--bg:#F4F6F2;--card:#fff;--ac:#4A8700;--tx:#141A15;--t2:#5B655C;--bd:#DDE3DA;color-scheme:light}
+.lt .pri{color:#fff}.lt .mark svg{stroke:#fff}.lt .seg button.on{background:#4A87001a}ol,ul{padding-inline-start:20px;color:var(--t2);font-size:14px;line-height:1.9;margin:8px 0 14px}
+footer{text-align:center;color:var(--t2);font-size:12px;margin-top:24px;line-height:1.9}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.top h2{margin:0;font-size:19px}
+.back{background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:12px;padding:8px 12px;font-size:13px;white-space:nowrap}
+.f{margin-bottom:14px}.f label{display:block;font-size:13px;color:var(--t2);margin-bottom:6px}
+input,select{width:100%;background:var(--card);border:1px solid var(--bd);border-radius:12px;color:var(--tx);font:500 16px Vazirmatn,Tahoma,sans-serif;padding:13px 14px;outline:none}
+input:focus,select:focus{border-color:var(--ac)}
+.seg{display:flex;gap:8px}.seg button{flex:1;background:var(--card);border:1px solid var(--bd);color:var(--t2);border-radius:12px;padding:12px 6px;font-size:14px}
+.seg button.on{background:#B7F36B1f;border-color:var(--ac);color:var(--ac);font-weight:700}
+.er{display:block;color:var(--er);font-size:12px;min-height:0;margin-top:4px}
+.act{display:flex;gap:10px;margin-top:6px}
+.pri{flex:2;background:var(--ac);color:#101411;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:700}
+.sec{flex:1;background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:14px;padding:14px;font-size:14px}
+.res{background:var(--card);border:1px solid var(--ac);border-radius:20px;padding:20px;margin-top:18px;box-shadow:0 6px 20px #0006;animation:in .3s ease}
+.res .big{font-size:42px;font-weight:700;color:var(--ac);line-height:1.2}.res .u{font-size:15px;color:var(--t2);margin-inline-start:6px;font-weight:400}
+.res .tag{display:inline-block;margin:8px 0;background:#B7F36B1f;color:var(--ac);border-radius:20px;padding:4px 12px;font-size:13px}
+.res p{color:var(--t2);font-size:14px;line-height:1.9;margin:8px 0}
+.rows{border-top:1px solid var(--bd);margin-top:10px}.rows div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--bd);font-size:14px}.rows span{color:var(--t2)}
+.sc{position:relative;display:flex;height:10px;border-radius:6px;overflow:hidden;margin:20px 0 6px}
+.sc i{display:block;height:100%}.mk{position:absolute;top:-6px;width:4px;height:22px;background:#fff;border-radius:2px;transform:translateX(50%)}
+.lg{display:flex;justify-content:space-between;font-size:11px;color:var(--t2)}
+.dis{font-size:11.5px!important;opacity:.8;border-top:1px solid var(--bd);padding-top:10px;margin-top:14px!important}
+/* ===== v1.7: information architecture ===== */
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#tb{max-width:520px;margin:0 auto;border:1px solid var(--bd);border-bottom:0;border-radius:18px 18px 0 0}
+#tb button{border-radius:12px;font-family:inherit;min-height:52px;justify-content:center;font-size:11px}
+#tb button span{white-space:nowrap}
+#tb button.on{background:#B7F36B14;font-weight:700}
+.hero{background:linear-gradient(135deg,#B7F36B22,var(--card) 70%);border:1px solid var(--bd);border-radius:22px;padding:18px;margin-bottom:14px}
+.lt .hero{background:linear-gradient(135deg,#4A870026,#fff 75%)}
+.hero p{margin:0;color:var(--t2);font-size:13px;line-height:1.9}
+.hero h2{margin:6px 0;font-size:24px;line-height:1.5}
+.feat{width:100%;flex-direction:row;align-items:center;gap:14px;margin:0 0 4px;border-color:var(--ac);background:linear-gradient(135deg,#B7F36B2a,var(--card) 80%)}
+.lt .feat{background:linear-gradient(135deg,#4A870022,#fff 80%)}
+.feat .ico{width:48px;height:48px;margin:0;flex:none}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.qa .card{padding:12px 4px;align-items:center;text-align:center;gap:6px}
+.qa .card b{font-size:12px;line-height:1.5;font-weight:500}
+.qa .ico{margin:0}
+.rowc{flex-direction:row;align-items:center;gap:12px;width:100%;margin-bottom:8px;padding:14px}
+.rowc .ico{margin:0;flex:none}
+.chev{font-size:22px;color:var(--t2);line-height:1}
+.sh{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 10px}
+.sh h3{margin:0;font-size:15px}
+.lnk{background:none;border:0;color:var(--ac);font-size:13px;padding:6px 4px}
+.gh{margin:18px 2px 8px;font-size:14px;color:var(--t2);font-weight:500}
+.pg-intro{color:var(--t2);font-size:13px;line-height:1.9;margin:-6px 2px 12px}
+.emp{text-align:center;color:var(--t2);font-size:13px;line-height:1.9;border:1px dashed var(--bd);border-radius:16px;padding:16px 14px;margin-bottom:8px}
+.emp b{color:var(--tx);font-size:14px}
+.ld i{display:block;height:84px;border-radius:18px;background:var(--card);margin-bottom:12px;animation:pl 1s infinite alternate}
+@keyframes pl{to{opacity:.45}}
+</style>
+</head>
+<body>
+<div id="app"><div class="ld" aria-busy="true"><i></i><i></i><i></i></div><noscript><p style="text-align:center;color:#A5ADA4">برای استفاده از Fit Plus جاوااسکریپت را فعال کنید.</p></noscript></div>
+<nav id="tb" aria-label="ناوبری اصلی"></nav>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const fa=(n,d=0)=>(+n).toLocaleString('fa-IR',{maximumFractionDigits:d,minimumFractionDigits:d});
+const norm=s=>String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,،]/g,'.');
+const DEF={gender:'male',activity:'1.55',goalCal:'keep',goalPro:'health'};
+let V={...DEF};try{Object.assign(V,JSON.parse(localStorage.getItem('fitcalc')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('fitcalc',JSON.stringify(V))}catch(e){}};
+const num=k=>parseFloat(norm(V[k]));
+const NF={height:['قد (سانتی‌متر)',100,250],weight:['وزن (کیلوگرم)',30,300],age:['سن (سال)',18,100],waist:['دور کمر (سانتی‌متر)',40,200],neck:['دور گردن (سانتی‌متر)',20,80],hip:['دور باسن (سانتی‌متر)',50,200]};
+const CH={gender:['جنسیت',[['male','مرد'],['female','زن']]],
+activity:['سطح فعالیت',[['1.55','سبک (کم‌تحرک یا ورزش سبک)'],['1.85','متوسط (فعال، ورزش منظم)'],['2.2','شدید (ورزش سنگین یا کار فیزیکی سخت)']]],
+goalCal:['هدف',[['loss','کاهش وزن'],['keep','حفظ وزن'],['gain','افزایش وزن']]],
+goalPro:['هدف تناسب اندام',[['health','سلامت عمومی'],['muscle','عضله‌سازی'],['fat','چربی‌سوزی']]]};
+if(!CH.activity[1].some(o=>o[0]==V.activity))V.activity=DEF.activity;
+const IC={bmi:'<path d="M4 18a8 8 0 1116 0"/><path d="M12 18l4-5"/>',bmr:'<path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/>',tdee:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',fat:'<rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 8v3M11 8v4M15 8v3"/>',pro:'<path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/>',ideal:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',water:'<path d="M12 3c4 5 6 8 6 11a6 6 0 01-12 0c0-3 2-6 6-11z"/>'};
+const ic=k=>`<svg viewBox="0 0 24 24">${IC[k]}</svg>`;
+const bmrF=()=>10*num('weight')+6.25*num('height')-5*num('age')+(V.gender==='male'?5:-161);
+const C=[
+{id:'bmi',t:'شاخص توده بدنی',d:'محاسبه BMI و دسته وزنی',f:['height','weight','age','gender'],c(){const h=num('height')/100,b=num('weight')/(h*h);
+const cat=b<18.5?0:b<25?1:b<30?2:3,N=['کم‌وزن','نرمال','اضافه‌وزن','چاقی'],T=['کمی کمتر از محدوده معمول است. اگر نگران هستید با پزشک یا متخصص تغذیه مشورت کنید.','در محدوده نرمال قرار دارد.','کمی بالاتر از محدوده نرمال است.','بالاتر از محدوده نرمال است و بهتر است با پزشک مشورت کنید.'];
+return{v:fa(b,1),tag:N[cat],txt:`BMI شما ${T[cat]} توجه کنید BMI مستقیماً چربی یا عضله بدن را اندازه‌گیری نمی‌کند؛ مثلاً ورزشکاران عضلانی ممکن است BMI بالایی داشته باشند.`,scale:b}}},
+{id:'bmr',t:'متابولیسم پایه',d:'کالری مصرفی در حالت استراحت',f:['age','gender','height','weight'],c(){const r=bmrF();return{v:fa(r),u:'کیلوکالری در روز',txt:'این مقدار تخمینی از انرژی است که بدن شما در حالت استراحت کامل برای فعالیت‌های حیاتی مصرف می‌کند (فرمول میفلین-سنت جئور).'}}},
+{id:'tdee',t:'کالری روزانه',d:'نیاز کالری و هدف شما',f:['age','gender','height','weight','activity','goalCal'],c(){const r=bmrF(),t=r*parseFloat(V.activity),g=V.goalCal,fl=V.gender==='male'?1500:1200;
+let x=g==='loss'?t*.8:g==='gain'?t*1.1:t;if(g==='loss')x=Math.max(x,fl);const N={loss:'کاهش وزن',keep:'حفظ وزن',gain:'افزایش وزن'};
+return{v:fa(Math.round(x/10)*10),u:'کیلوکالری در روز',tag:N[g],txt:'انرژی روزانه (TDEE) با ضرب BMR در ضریب فعالیت (بر پایه سطوح فائو/WHO/UNU) به‌دست آمده است. برای کاهش وزن حدود ۲۰٪ کمتر و برای افزایش وزن حدود ۱۰٪ بیشتر در نظر گرفته می‌شود. وزن خود را طی چند هفته پایش و مقدار را تنظیم کنید.',rows:[['انرژی روزانه (TDEE)',fa(Math.round(t))+' kcal'],['متابولیسم پایه (BMR)',fa(Math.round(r))+' kcal']]}}},
+{id:'fat',t:'درصد چربی بدن',d:'تخمین به روش نیروی دریایی آمریکا',f:['gender','age','height','waist','neck','hip'],c(){const m=V.gender==='male',h=num('height'),w=num('waist'),n=num('neck'),p=num('hip');
+const bf=m?495/(1.0324-.19077*Math.log10(w-n)+.15456*Math.log10(h))-450:495/(1.29579-.35004*Math.log10(w+p-n)+.221*Math.log10(h))-450;
+if(!isFinite(bf)||bf<2||bf>65)return{err:'با این اندازه‌ها نتیجه معتبر به‌دست نیامد. لطفاً اندازه‌ها را دوباره بررسی کنید.'};
+const th=m?[6,14,18,25]:[14,21,25,32],N=['چربی ضروری','ورزشکار','تناسب','متوسط','چاقی'];let i=th.findIndex(x=>bf<x);if(i<0)i=4;
+return{v:fa(bf,1),u:'٪',tag:N[i],txt:'این عدد فقط یک تخمین است و جایگزین اندازه‌گیری‌های دقیق پزشکی (مثل DEXA) نیست. دقت آن به درست‌بودن اندازه‌گیری دور کمر، گردن و باسن بستگی دارد.'}}},
+{id:'pro',t:'پروتئین روزانه',d:'محدوده پیشنهادی بر اساس هدف',f:['weight','goalPro'],c(){const g=V.goalPro,w=num('weight');
+const R={health:[.8,.8,'سلامت عمومی'],muscle:[1.4,2,'عضله‌سازی'],fat:[1.4,2,'چربی‌سوزی']}[g];
+const v=g==='health'?`حدود ${fa(Math.round(w*.8))}`:`${fa(Math.round(w*R[0]))} تا ${fa(Math.round(w*R[1]))}`;
+const T={health:'مقدار ۰٫۸ گرم به‌ازای هر کیلوگرم، سهم توصیه‌شده (RDA) برای بزرگسالان سالم است. افراد فعال معمولاً به مقدار بیشتری نیاز دارند.',muscle:'بازه ۱٫۴ تا ۲٫۰ گرم به‌ازای هر کیلوگرم برای افراد ورزشکار توصیه انجمن بین‌المللی تغذیه ورزشی (ISSN) است. یک متاآنالیز نشان می‌دهد بیشتر از حدود ۱٫۶ گرم سود اضافه‌ای برای رشد عضله ندارد.',fat:'برای حفظ عضله هنگام کاهش وزن، همان بازه ۱٫۴ تا ۲٫۰ گرم در نظر گرفته شده است. برای ورزشکاران چربی‌کم در کسری کالری، مقدار بیشتری هم مطرح شده است.'}[g];
+return{v,u:'گرم در روز',tag:R[2],txt:T+' افراد با بیماری کلیوی یا شرایط خاص باید حتماً با پزشک مشورت کنند.'}}},
+{id:'ideal',t:'وزن سالم',d:'محدوده وزن بر پایه BMI',f:['height','age','gender'],c(){const h=num('height')/100,a=18.5*h*h,b=24.9*h*h;
+return{v:`${fa(a,1)} تا ${fa(b,1)}`,u:'کیلوگرم',txt:'این محدوده بر اساس BMI بین ۱۸٫۵ تا ۲۴٫۹ محاسبه شده است. هیچ وزن واحدی برای همه «ایده‌آل» نیست؛ ترکیب بدن، ساختار استخوانی و سلامت عمومی هم مهم‌اند.'}}},
+{id:'water',t:'آب مورد نیاز',d:'نیاز روزانه آب بدن',f:['gender'],c(){const m=V.gender==='male',t=m?3.7:2.7,b=t*.8,ml=Math.round(b*1000/50)*50;
+return{v:fa(b,1),u:'لیتر نوشیدنی در روز',txt:`مقدار مرجع آب کل برای بزرگسالان ${m?'مرد':'زن'} ${fa(t,1)} لیتر در روز است که آب موجود در غذا را هم شامل می‌شود؛ حدود ۸۰٪ آن (نزدیک ${fa(ml)} میلی‌لیتر) از نوشیدنی‌ها تأمین می‌شود. این مقدار برای افراد سالم در هوای معتدل است؛ آب‌وهوای گرم، ورزش، رژیم غذایی، بارداری و بیماری نیاز را تغییر می‌دهند و برای بیشتر افراد سالم، پیروی از حس تشنگی کافی است.`,rows:[['آب کل (نوشیدنی و غذا)',fa(t,1)+' لیتر'],['نوشیدنی (میلی‌لیتر)',fa(ml)+' mL']]}}}
+];
+
+const SRCS={
+bmi:[['WHO: طبقه‌بندی BMI','https://apps.who.int/nutrition/landscape/help.aspx?helpid=392']],
+bmr:[['Mifflin و همکاران، ۱۹۹۰','https://doi.org/10.1093/ajcn/51.2.241']],
+tdee:[['Mifflin و همکاران، ۱۹۹۰','https://doi.org/10.1093/ajcn/51.2.241'],['FAO/WHO/UNU: سطوح فعالیت','https://www.fao.org/4/Y4249e/y4249e0j.htm']],
+fat:[['Hodgdon و Beckett (مردان)','https://apps.dtic.mil/sti/tr/pdf/ADA143890.pdf'],['Hodgdon و Beckett (زنان)','https://apps.dtic.mil/sti/tr/pdf/ADA146456.pdf'],['ACE: دسته‌بندی چربی بدن','https://www.acefitness.org/about-ace/press-room/in-the-news/8602/body-fat-percentage-charting-averages-in-men-and-women-very-well-health/']],
+pro:[['ISSN: پروتئین و ورزش، ۲۰۱۷','https://pubmed.ncbi.nlm.nih.gov/28642676/'],['Morton و همکاران، ۲۰۱۸','https://pubmed.ncbi.nlm.nih.gov/28698222/'],['ISSN ۲۰۰۷ (RDA)','https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2117006/']],
+ideal:[['WHO: طبقه‌بندی BMI','https://apps.who.int/nutrition/landscape/help.aspx?helpid=392']],
+water:[['National Academies: مقادیر مرجع آب','https://nap.edu/read/11537/chapter/15']]};
+const NOTE={
+bmi:'BMI = وزن ÷ مجذور قد (متر). زیر ۱۸٫۵ کم‌وزن، ۱۸٫۵ تا ۲۴٫۹ نرمال، ۲۵ تا ۲۹٫۹ اضافه‌وزن و ۳۰ به بالا چاقی.',
+bmr:'معادله میفلین-سنت جئور: ۱۰×وزن + ۶٫۲۵×قد − ۵×سن، با ۵+ برای مردان و ۱۶۱− برای زنان. این معادله روی بزرگسالان ۱۹ تا ۷۸ ساله ساخته شده است.',
+tdee:'TDEE = BMR × ضریب فعالیت (۱٫۵۵ سبک، ۱٫۸۵ متوسط، ۲٫۲ شدید؛ نقطه میانی بازه‌های فائو). تعدیل ۲۰٪ کمتر برای کاهش وزن و ۱۰٪ بیشتر برای افزایش وزن و کف ۱۲۰۰ و ۱۵۰۰ کیلوکالری قاعده سرانگشتی‌اند و منبع رسمی ندارند.',
+fat:'فرمول متریک نیروی دریایی آمریکا. دسته‌بندی نتیجه از جدول ACE است. حاصل تخمینی است و جایگزین اندازه‌گیری دقیق (مثل DEXA) نیست.',
+pro:'سلامت عمومی: RDA یعنی ۰٫۸ گرم به‌ازای هر کیلوگرم. عضله‌سازی و چربی‌سوزی: بازه ۱٫۴ تا ۲٫۰ مطابق ISSN. تقسیم‌بندی هدف‌ها تقریبی است.',
+ideal:'محدوده وزن = مجذور قد (متر) × ۱۸٫۵ تا ۲۴٫۹ (محدوده نرمال BMI). این یک محدوده است و نه یک وزن ایده‌آل برای همه.',
+water:'مقدار مرجع آب کل (نوشیدنی و غذا): ۳٫۷ لیتر برای مردان و ۲٫۷ برای زنان؛ حدود ۸۰٪ آن از نوشیدنی‌هاست. این منبع فرمولی بر اساس وزن یا فعالیت ندارد.'};
+const L=a=>`<a href="${a[1]}" target="_blank" rel="noopener">${a[0]}</a>`;
+const srcLinks=id=>SRCS[id].map(L).join(' · ');
+function srcPage(){app.innerHTML=`<div class="top"><button class="back" onclick="go('me')">→ بازگشت به پروفایل</button></div><div class="top"><h2>منابع و روش محاسبه</h2></div>${C.map(c=>`<div class="res" style="margin-top:12px;padding:16px"><b>${c.t}</b><p>${NOTE[c.id]}</p><p style="font-size:13px">${srcLinks(c.id)}</p></div>`).join('')}<button class="sec" style="width:100%;margin-top:14px" onclick="go('qr')">QR code برای باز کردن اپ</button><footer>${DIS}</footer>`}
+const DIS='این نتایج صرفاً اطلاعاتی و تخمینی است و جایگزین توصیه، تشخیص یا درمان پزشکی نیست.';
+const TG=window.Telegram&&Telegram.WebApp;
+if(TG){try{TG.ready();TG.expand();const lt=TG.colorScheme==='light';TG.setHeaderColor(lt?'#F4F6F2':'#101411');TG.setBackgroundColor(lt?'#F4F6F2':'#101411');const vh=()=>document.documentElement.style.setProperty('--vh',(TG.viewportStableHeight||innerHeight)+'px');vh();TG.onEvent('viewportChanged',vh);TG.BackButton.onClick(()=>go(backTo()))}catch(e){}}
+const go=id=>{location.hash=id;route()};let cur=null;
+function fld(k){if(CH[k]){const [l,o]=CH[k];const body=o.length<=3?`<div class="seg">${o.map(([v,t])=>`<button type="button" data-v="${v}" class="${V[k]==v?'on':''}">${t}</button>`).join('')}</div>`:`<select>${o.map(([v,t])=>`<option value="${v}" ${V[k]==v?'selected':''}>${t}</option>`).join('')}</select>`;return`<div class="f" data-k="${k}"><label>${l}</label>${body}</div>`}
+return`<div class="f" data-k="${k}" ${k==='hip'&&V.gender!=='female'?'hidden':''}><label>${NF[k][0]}</label><input inputmode="decimal" autocomplete="off" value="${V[k]||''}" placeholder="مثلاً ${fa((NF[k][1]+NF[k][2])/(k==='weight'||k==='waist'||k==='hip'?3:2),0)}"><span class="er"></span></div>`}
+function calc(c){app.innerHTML=`<div class="top"><button class="back" onclick="go('calc')">→ ماشین‌حساب‌ها</button></div><div class="top"><div class="ico">${ic(c.id)}</div><h2>${c.t}</h2></div>
+<div id="fm">${c.f.map(fld).join('')}<div class="act"><button class="pri" type="button">محاسبه</button><button class="sec" type="button" id="rs">بازنشانی</button></div></div><div id="res"></div>`;
+const fm=$('#fm');
+fm.querySelectorAll('.f').forEach(el=>{const k=el.dataset.k;
+if(CH[k]){const sel=el.querySelector('select');if(sel)sel.onchange=()=>{V[k]=sel.value;save();live()};
+el.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{V[k]=b.dataset.v;save();el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const h=fm.querySelector('[data-k=hip]');if(h&&k==='gender')h.hidden=V.gender!=='female';hap('light');live()})}
+else el.querySelector('input').oninput=e=>{V[k]=e.target.value;save();live()}});
+let lt2;const silent=()=>[...fm.querySelectorAll('.f')].every(el=>{const k=el.dataset.k;if(CH[k]||el.hidden)return true;const x=num(k),[,mn,mx]=NF[k];return !isNaN(x)&&x>=mn&&x<=mx})&&(c.id!=='fat'||(num('waist')>num('neck')&&(V.gender==='male'||num('waist')+num('hip')>num('neck'))));
+const live=()=>{clearTimeout(lt2);lt2=setTimeout(()=>{if(silent())run(true);else $('#res').innerHTML=''},250)};
+const run=(lv)=>{if(!lv)$('#res').innerHTML='';let ok=true;
+fm.querySelectorAll('.f').forEach(el=>{const k=el.dataset.k;if(CH[k]||el.hidden)return;const x=num(k),[l,mn,mx]=NF[k],er=el.querySelector('.er');
+if(isNaN(x)||x<mn||x>mx){er.textContent=`مقدار ${l.split(' (')[0]} باید بین ${fa(mn)} تا ${fa(mx)} باشد.`;ok=false}else er.textContent=''});
+if(ok&&c.id==='fat'){const m=V.gender==='male',er=fm.querySelector('[data-k=waist] .er');if(num('waist')-num('neck')<=0||(!m&&num('waist')+num('hip')-num('neck')<=0)){er.textContent='دور کمر باید از دور گردن بیشتر باشد.';ok=false}}
+if(!ok){const f=fm.querySelector('.er:not(:empty)');f&&f.scrollIntoView({block:'center',behavior:'smooth'});return}
+const r=c.c();const box=$('#res');
+if(r.err){box.innerHTML=`<div class="res"><p style="color:var(--er)">${r.err}</p></div>`;return}
+let sc='';if(r.scale){const p=(Math.min(40,Math.max(15,r.scale))-15)/25*100;sc=`<div class="sc"><i style="width:14%;background:#6ab7ff"></i><i style="width:26%;background:#B7F36B"></i><i style="width:20%;background:#ffd166"></i><i style="width:40%;background:#ff7a6b"></i><b class="mk" style="inset-inline-start:${p}%"></b></div><div class="lg"><span>۱۵</span><span>۱۸٫۵</span><span>۲۵</span><span>۳۰</span><span>۴۰</span></div>`}
+box.innerHTML=`<div class="res"><div class="big">${r.v}<span class="u">${r.u||''}</span></div>${r.tag?`<div class="tag">${r.tag}</div>`:''}${sc}<p>${r.txt}</p>${r.rows?`<div class="rows">${r.rows.map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`:''}<p class="dis">${DIS}<br>منبع: ${srcLinks(c.id)}</p><div class="act" style="margin-top:10px"><button class="sec" id="sv" type="button">☆ ذخیره در پروفایل</button><button class="sec" id="sh" type="button">اشتراک‌گذاری</button></div></div>`;
+$('#sh').onclick=()=>share(c.t+': '+r.v+' '+(r.u||''));$('#sv').onclick=()=>{saveRes(c,r);$('#sv').textContent='✓ ذخیره شد';hap('success')};if(!lv){hap('success');if(c.id==='bmi')logW();box.scrollIntoView({behavior:'smooth',block:'start'})}};
+$('.pri').onclick=()=>run();fm.onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur();run()}};
+$('#rs').onclick=()=>{V={...DEF};save();calc(c)}}
+
+const NSCA=['راهنمای تکنیک تمرین مقاومتی NSCA (ویرایش ۴)','https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-print-ce-course'];
+const EX=[
+{id:'squat',t:'اسکات با هالتر',m:'چهارسر ران، سرینی، همسترینگ',pr:['bar'],
+a:[95,24,95,34,95,74,95,106,95,138,84,44,96,33,95,106,95,138],b:[116,66,110,76,84,108,115,116,95,138,100,84,111,74,115,116,95,138],
+s:['میله را روی عضلات پشت شانه بگذارید و پاها را کمی بازتر از عرض شانه قرار دهید.','کمر را صاف و سینه را بالا نگه دارید و با عقب‌بردن باسن پایین بروید.','زانوها هم‌راستای پنجه پا خم شوند و تا جایی بروید که کمر گرد نشود.','با فشار پاشنه‌ها به زمین بایستید.'],
+e:['ریزش زانوها به داخل','گرد شدن کمر','بلندشدن پاشنه‌ها از زمین'],r:[NSCA]},
+{id:'deadlift',t:'ددلیفت',m:'همسترینگ، سرینی، کمر، ساعد',pr:['bar'],
+a:[95,24,95,34,95,74,95,106,95,138,96,52,97,70,95,106,95,138],b:[125,70,115,74,78,90,105,110,95,138,110,92,104,110,105,110,95,138],
+s:['میله بالای وسط پا باشد و دست‌ها کمی بیرون‌تر از زانوها آن را بگیرند.','کمر صاف، سینه بالا و باسن عقب؛ پیش از کشیدن بدن را سفت کنید.','با فشار پاها به زمین بایستید و میله نزدیک بدن حرکت کند.','در بالا باسن را کامل جلو بدهید و با کنترل پایین بیاورید.'],
+e:['گرد شدن کمر','دورشدن میله از بدن','کشیدن با کمر به‌جای پاها'],r:[NSCA]},
+{id:'bench',t:'پرس سینه با هالتر',m:'سینه، سرشانه جلو، پشت بازو',pr:['bench','bar'],
+a:[60,90,72,92,115,92,138,106,150,138,72,74,72,56,138,106,150,138],b:[60,90,72,92,115,92,138,106,150,138,86,90,72,78,138,106,150,138],
+s:['روی نیمکت دراز بکشید؛ کف پاها روی زمین، کتف‌ها جمع و باسن روی نیمکت.','میله را کمی بازتر از عرض شانه بگیرید و آرام تا میانه سینه پایین بیاورید.','آرنج‌ها حدود ۴۵ تا ۷۵ درجه از بدن فاصله داشته باشند.','میله را بدون بلندشدن باسن بالا فشار دهید. حتماً از همراه تمرین یا قفسه ایمنی استفاده کنید.'],
+e:['باز نگه‌داشتن آرنج‌ها به‌صورت صلیبی','بلندکردن باسن از نیمکت','پرتاب کردن میله روی سینه'],r:[NSCA]},
+{id:'pushup',t:'شنا',m:'سینه، سرشانه، پشت بازو، میان‌تنه',pr:[],
+a:[155,96,145,100,107,114,75,125,45,136,145,118,145,136,75,125,45,136],b:[155,122,145,126,107,129,77,133,45,136,128,132,145,136,77,133,45,136],
+s:['دست‌ها کمی بازتر از عرض شانه روی زمین و بدن در یک خط صاف از سر تا پاشنه.','شکم و سرینی را سفت کنید و با کنترل پایین بیایید.','سینه نزدیک زمین برسد و آرنج‌ها حدود ۴۵ درجه از بدن فاصله داشته باشند.','با فشار کف دست‌ها بالا بیایید. برای شروع می‌توانید زانوها را روی زمین بگذارید.'],
+e:['افتادن کمر','باز بودن بیش از حد آرنج‌ها','حرکت ناقص'],r:[['ACE: شنا','https://www.acefitness.org/resources/everyone/exercise-library/1/push-up'],NSCA]},
+{id:'ohp',t:'پرس سرشانه ایستاده',m:'سرشانه، پشت بازو، میان‌تنه',pr:['bar'],
+a:[95,24,95,34,95,74,95,106,95,138,103,50,97,34,95,106,95,138],b:[95,24,95,34,95,74,95,106,95,138,97,16,97,-2,95,106,95,138],
+s:['میله روی جلوی شانه‌ها قرار بگیرد و پاها هم‌عرض شانه باشند.','شکم و سرینی را سفت کنید تا کمر قوس نیفتد.','میله را مستقیم بالا ببرید و در بالای سر کامل صاف کنید.','با کنترل به جلوی شانه‌ها برگردانید.'],
+e:['قوس‌دادن بیش از حد کمر','جلو آمدن میله از مسیر عمودی','قفل کردن زانوها'],r:[NSCA]},
+{id:'row',t:'زیربغل با هالتر (Bent-over Row)',m:'پشت، لتیسیموس، پشت شانه، جلو بازو',pr:['bar'],
+a:[132,80,122,82,82,90,105,108,95,138,121,100,120,118,105,108,95,138],b:[132,80,122,82,82,90,105,108,95,138,106,92,120,98,105,108,95,138],
+s:['زانوها کمی خم، باسن عقب و تنه تقریباً موازی زمین؛ کمر صاف.','میله را با دست‌ها بگیرید و سرتان را هم‌راستای ستون فقرات نگه دارید.','آرنج‌ها را به عقب بکشید و میله را به‌سمت شکم بیاورید.','کتف‌ها را بفشارید و با کنترل پایین بیاورید.'],
+e:['گرد شدن کمر','بالا آمدن تنه هنگام کشیدن','استفاده از شتاب'],r:[['ACE: Bent-over Row','https://www.acefitness.org/resources/everyone/exercise-library/1/bent-over-row/'],NSCA]},
+{id:'lunge',t:'لانج',m:'چهارسر ران، سرینی، همسترینگ',pr:[],
+a:[95,24,95,34,95,74,105,106,110,138,95,52,95,70,85,106,80,138],b:[95,56,95,66,95,106,125,106,125,138,95,84,95,102,80,130,52,136],
+s:['صاف بایستید و یک گام بلند به جلو بردارید.','تنه راست بماند و زانوی عقب به‌سمت زمین پایین برود.','زانوی جلو هم‌راستای پنجه پا و بالاتر از آن نرود.','با فشار پای جلو به حالت ایستاده برگردید و پا را عوض کنید.'],
+e:['کوتاه بودن گام','ریزش زانوی جلو به داخل','خم شدن تنه به جلو'],r:[NSCA]},
+{id:'curl',t:'جلو بازو با دمبل',m:'جلو بازو (بایسپس)',pr:['db'],
+a:[95,24,95,34,95,74,95,106,95,138,97,52,97,70,95,106,95,138],b:[95,24,95,34,95,74,95,106,95,138,97,52,112,40,95,106,95,138],
+s:['صاف بایستید، آرنج‌ها کنار بدن و کف دست‌ها رو به جلو.','فقط ساعد را بالا بیاورید و آرنج‌ها را ثابت نگه دارید.','در بالا یک لحظه عضله را منقبض کنید.','آرام و با کنترل پایین بیاورید.'],
+e:['تاب دادن بدن','حرکت آرنج‌ها به جلو','وزنه بیش از حد سنگین'],r:[NSCA]}];
+let tk=0;
+function drawFig(svg,q,pr){const[hx,hy,sx,sy,px,py,kx,ky,ax,ay,ex,ey,wx,wy,k2x,k2y,a2x,a2y]=q;
+const l=(a,b,c,d,col='#F5F7F3',w=4)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+let o=l(0,141,200,141,'#2A322C',2);
+if(pr.includes('bench'))o+=`<rect x="40" y="97" width="110" height="6" rx="3" fill="#3a4a3d"/><rect x="62" y="103" width="4" height="38" fill="#3a4a3d"/><rect x="128" y="103" width="4" height="38" fill="#3a4a3d"/>`;
+o+=l(px,py,k2x,k2y,'#8a928a')+l(k2x,k2y,a2x,a2y,'#8a928a')+l(a2x,a2y,a2x+9,a2y,'#8a928a')+l(sx,sy,px,py)+l(px,py,kx,ky)+l(kx,ky,ax,ay)+l(ax,ay,ax+9,ay)+l(sx,sy,ex,ey,'#cfd6cc')+l(ex,ey,wx,wy,'#cfd6cc')+`<circle cx="${hx}" cy="${hy}" r="8" fill="#F5F7F3"/>`;
+if(pr.includes('bar'))o+=`<circle cx="${wx}" cy="${wy}" r="7" fill="none" stroke="#B7F36B" stroke-width="3"/>`;
+if(pr.includes('db'))o+=`<circle cx="${wx}" cy="${wy}" r="4.5" fill="#B7F36B"/>`;
+svg.innerHTML=o}
+function runAnim(x){const my=++tk,t0=performance.now();const f=now=>{const svg=document.getElementById('an');if(my!==tk||!svg)return;const T=2400,u=((now-t0)%(T*2))/T;let q=u<1?u:2-u;q=Math.min(1,Math.max(0,(q-.12)/.76));q=q*q*(3-2*q);drawFig(svg,x.a.map((v,i)=>v+(x.b[i]-v)*q),x.pr);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function exList(){tk++;FROM='';app.innerHTML=`<div class="top"><button class="back" onclick="go('ex')">→ بازگشت به تمرین</button></div><div class="top"><div class="ico">${ic('pro')}</div><h2>آموزش‌های انیمیشنی</h2></div><div class="f"><input id="q" placeholder="جست‌وجو: نام حرکت یا عضله"></div><div class="grid" id="eg">${[...EX].sort((a,b)=>FV.includes(b.id)-FV.includes(a.id)).map(x=>`<button class="card" data-s="${x.t} ${x.m}" onclick="go('ex-${x.id}')"><b>${FV.includes(x.id)?'★ ':''}${x.t}</b><span>${x.m}</span></button>`).join('')}</div><footer>قبل از تمرین گرم کنید، با وزنه سبک شروع کنید و برای برنامه شخصی با مربی یا پزشک مشورت کنید.</footer>`;$('#q').oninput=e=>{const v=e.target.value.trim();document.querySelectorAll('#eg .card').forEach(b=>b.hidden=!!v&&!b.dataset.s.includes(v))}}
+function exPage(id){const x=EX.find(e=>e.id===id);if(!x)return exList();
+app.innerHTML=`<div class="top"><button class="back" onclick="go(FROM||'anim')">→ بازگشت</button></div><div class="top"><h2 style="flex:1">${x.t}</h2><button class="back" id="fv">${FV.includes(x.id)?'★':'☆'}</button></div>
+<div class="res" style="margin-top:0"><svg id="an" viewBox="0 -12 200 162" style="width:100%;height:auto;stroke:none;fill:none" role="img" aria-label="انیمیشن اجرای ${x.t}"></svg><div class="tag">${x.m}</div><button class="sec" id="tm" style="margin-top:10px;width:100%">⏱ تایمر استراحت ۶۰ ثانیه</button></div>
+<div class="res" style="margin-top:12px;padding:16px"><b>نحوه انجام صحیح</b><ol>${x.s.map(i=>`<li>${i}</li>`).join('')}</ol><b>اشتباهات رایج</b><ul>${x.e.map(i=>`<li>${i}</li>`).join('')}</ul><p class="dis">منبع: ${x.r.map(L).join(' · ')}<br>انیمیشن یک ترسیم ساده از الگوی حرکت است؛ برای جزئیات و تصویر واقعی به منابع بالا مراجعه کنید. این محتوا آموزشی است و جایگزین توصیه مربی یا پزشک نیست.</p></div>`
+;$('#fv').onclick=()=>{toggleFav(RAN[x.id]);$('#fv').textContent=FV.includes(x.id)?'★':'☆'};
+$('#tm').onclick=()=>{clearInterval(tt);const e=Date.now()+60000,b=$('#tm');tt=setInterval(()=>{const r=Math.ceil((e-Date.now())/1000);if(!$('#tm')||r<=0){clearInterval(tt);if($('#tm')){b.textContent='⏱ تمام شد! دوباره شروع';hap('success')}return}b.textContent='⏱ '+fa(r)+' ثانیه'},250)};runAnim(x)}
+
+const LOGO='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-width="3.4"/></svg>';
+Object.assign(IC,{home:'<path d="M4 11l8-7 8 7v9H4z"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',book:'<path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/>'});
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let FV=ld('fitcalc_f',[]),HS=ld('fitcalc_h',[]),tt;
+const hap=t=>{try{t==='success'?TG.HapticFeedback.notificationOccurred('success'):TG.HapticFeedback.impactOccurred('light')}catch(e){}};
+function applyTheme(){const t=ld('fitplus_theme','auto'),lt=t==='light'||(t==='auto'&&(TG?TG.colorScheme==='light':matchMedia('(prefers-color-scheme: light)').matches)),c=lt?'#F4F6F2':'#101411';document.documentElement.classList.toggle('lt',lt);const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',c);try{if(TG){TG.setHeaderColor(c);TG.setBackgroundColor(c)}}catch(e){}}
+applyTheme();
+function share(t){const u=location.href.split('#')[0];if(TG&&TG.openTelegramLink)TG.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent(t));else if(navigator.share)navigator.share({text:t,url:u}).catch(()=>{});else try{navigator.clipboard.writeText(t)}catch(e){}}
+function logW(){const w=num('weight');if(isNaN(w))return;const d=new Date().toDateString();HS=HS.filter(x=>x.d!==d);HS.push({d,t:Date.now(),w});HS.sort((a,b)=>a.t-b.t);HS=HS.slice(-60);sv('fitcalc_h',HS)}
+const okProf=()=>['height','weight','age'].every(k=>{const x=num(k);return !isNaN(x)&&x>=NF[k][1]&&x<=NF[k][2]});
+function dash(){if(!okProf())return`<button class="card" style="width:100%;margin-bottom:14px" onclick="go('me')"><b>پروفایل من</b><span>قد، وزن و سن را یک بار وارد کنید تا در همه ماشین‌حساب‌ها پر شود.</span></button>`;
+const h=num('height')/100,bm=num('weight')/(h*h),t=bmrF()*parseFloat(V.activity);
+return`<button class="card" style="width:100%;margin-bottom:14px;flex-direction:row;justify-content:space-around;align-items:center" onclick="go('me')"><div style="text-align:center"><span>BMI</span><br><b style="font-size:24px;color:var(--ac)">${fa(bm,1)}</b></div><div style="text-align:center"><span>کالری روزانه</span><br><b style="font-size:24px;color:var(--ac)">${fa(Math.round(t/10)*10)}</b></div></button>`}
+function sum(e){const b=$('#sm');if(!b)return;if(!okProf()){b.innerHTML=`<p class="dis" style="border:0;color:${e?'var(--er)':'var(--t2)'}">برای دیدن خلاصه، قد، وزن و سن را در بازه معتبر وارد کنید.</p>`;return}
+const h=num('height')/100,bm=num('weight')/(h*h),t=bmrF()*parseFloat(V.activity);b.innerHTML=`<div class="res" style="margin-top:12px;padding:16px"><div class="rows" style="border:0;margin:0"><div><span>BMI</span><b>${fa(bm,1)}</b></div><div><span>BMR</span><b>${fa(Math.round(bmrF()))} kcal</b></div><div><span>TDEE</span><b>${fa(Math.round(t))} kcal</b></div></div></div>`}
+function chart(){const b=$('#ch');if(!b)return;if(!HS.length){b.innerHTML='<p class="dis" style="border:0">هنوز وزنی ثبت نشده است. وزن پروفایل را ثبت کنید یا BMI را محاسبه کنید.</p>';return}
+const ws=HS.map(x=>x.w),mn=Math.min(...ws)-1,mx=Math.max(...ws)+1,P=HS.map((x,i)=>[HS.length>1?10+i*280/(HS.length-1):150,100-(x.w-mn)/(mx-mn)*90]);
+b.innerHTML=`<svg viewBox="0 0 300 110" style="width:100%;height:auto;stroke:var(--ac);fill:none;stroke-width:2.5"><polyline points="${P.map(q=>q.join(',')).join(' ')}" stroke-linejoin="round"/>${P.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="3.5" fill="var(--ac)" stroke="none"/>`).join('')}</svg><div class="rows">${HS.slice(-5).reverse().map(x=>`<div><span>${new Date(x.t).toLocaleDateString('fa-IR')}</span><b>${fa(x.w,1)} kg</b></div>`).join('')}</div>`}
+Object.assign(IC,{calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',tools:'<path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'});
+const TABS=[['','خانه','home'],['calc','ماشین‌حساب','calc'],['ex','تمرین','pro'],['tools','ابزارها','tools'],['me','پروفایل','user']];
+$('#tb').innerHTML=TABS.map(t=>`<button data-t="${t[0]}" onclick="go('${t[0]}')">${ic(t[2])}<span>${t[1]}</span></button>`).join('');
+
+function qr(text){
+const b=[...new TextEncoder().encode(text)],n=b.length,v=[17,32,53,78,106,134].findIndex(x=>n<=x)+1;if(!v)return null;
+const [tot,ec,nb]=[[26,7,1],[44,10,1],[70,15,1],[100,20,1],[134,26,1],[172,18,2]][v-1],dc=tot-ec*nb,bits=[],put=(x,l)=>{for(let i=l-1;i>=0;i--)bits.push(x>>i&1)};
+put(4,4);put(n,8);b.forEach(x=>put(x,8));put(0,Math.min(4,dc*8-bits.length));while(bits.length%8)bits.push(0);for(let q=0xEC;bits.length<dc*8;q^=0xFD)put(q,8);
+const d=[];for(let i=0;i<bits.length;i+=8)d.push(parseInt(bits.slice(i,i+8).join(''),2));
+const E=[],Lg=[];let x=1;for(let i=0;i<255;i++){E[i]=x;Lg[x]=i;x<<=1;if(x>255)x^=0x11d}
+const mul=(a,c)=>a&&c?E[(Lg[a]+Lg[c])%255]:0;let g=[1];for(let i=0;i<ec;i++){const h=g.concat(0);for(let j=0;j<g.length;j++)h[j+1]^=mul(g[j],E[i]);g=h}
+const rs=data=>{const r=Array(ec).fill(0);for(const c of data){const f=c^r.shift();r.push(0);if(f)for(let i=0;i<ec;i++)r[i]^=mul(g[i+1],f)}return r};
+const k=dc/nb,bl=[],es=[];for(let i=0;i<nb;i++){const c=d.slice(i*k,i*k+k);bl.push(c);es.push(rs(c))}
+const fin=[];for(let i=0;i<k;i++)bl.forEach(c=>fin.push(c[i]));for(let i=0;i<ec;i++)es.forEach(c=>fin.push(c[i]));
+const N=17+4*v,M=Array.from({length:N},()=>Array(N).fill(false)),F=Array.from({length:N},()=>Array(N).fill(false));
+const set=(r,c,val)=>{if(r>=0&&c>=0&&r<N&&c<N){M[r][c]=val;F[r][c]=true}},sx=(X,Y,val)=>set(Y,X,val);
+const fnd=(r,c)=>{for(let i=-1;i<=7;i++)for(let j=-1;j<=7;j++)set(r+i,c+j,i>=0&&i<=6&&j>=0&&j<=6&&(i==0||i==6||j==0||j==6||(i>=2&&i<=4&&j>=2&&j<=4)))};
+fnd(0,0);fnd(0,N-7);fnd(N-7,0);for(let i=8;i<N-8;i++){set(6,i,i%2==0);set(i,6,i%2==0)}
+if(v>1){const a=[6,[18,22,26,30,34][v-2]];for(const r of a)for(const c of a){if((r==6&&c==6)||(r==6&&c==a[1])||(r==a[1]&&c==6))continue;for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)set(r+i,c+j,Math.max(Math.abs(i),Math.abs(j))!=1)}}
+for(let i=0;i<9;i++){if(i!=6){set(8,i,false);set(i,8,false)}}for(let i=0;i<8;i++){set(8,N-1-i,false);set(N-1-i,8,false)}
+const all=[];fin.forEach(y=>{for(let i=7;i>=0;i--)all.push(y>>i&1)});let bi=0,up=true;
+for(let c=N-1;c>0;c-=2){if(c==6)c--;for(let i=0;i<N;i++){const r=up?N-1-i:i;for(let dd=0;dd<2;dd++){const cc=c-dd;if(!F[r][cc]){const bit=bi<all.length?all[bi++]:0;M[r][cc]=(bit==1)!==((r+cc)%2==0)}}}up=!up}
+let fd=8<<10;for(let i=14;i>=10;i--)if(fd>>i&1)fd^=0x537<<(i-10);const fm=((8<<10)|fd)^0x5412,gb=i=>(fm>>i&1)==1;
+for(let i=0;i<=5;i++)sx(8,i,gb(i));sx(8,7,gb(6));sx(8,8,gb(7));sx(7,8,gb(8));for(let i=9;i<15;i++)sx(14-i,8,gb(i));
+for(let i=0;i<8;i++)sx(N-1-i,8,gb(i));for(let i=8;i<15;i++)sx(8,N-15+i,gb(i));sx(8,N-8,true);
+let pth='';for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(M[r][c])pth+=`M${c+4} ${r+4}h1v1h-1z`;
+return`<svg viewBox="0 0 ${N+8} ${N+8}" shape-rendering="crispEdges" style="width:100%;height:auto;display:block;stroke:none"><rect width="100%" height="100%" fill="#fff"/><path d="${pth}" fill="#000"/></svg>`}
+const SEEN=()=>ld('fitplus_seen',0);
+function welcome(){tk++;app.innerHTML=`<div style="min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px">
+<div class="mark" style="width:84px;height:84px;border-radius:26px;box-shadow:0 0 40px #B7F36B44">${LOGO.replace('<svg','<svg style="width:48px;height:48px"')}</div>
+<h1 dir="ltr" style="font-size:30px;margin:6px 0 0;line-height:1.3">Welcome to<br><span style="color:var(--ac)">Fit Plus</span></h1>
+<p dir="ltr" style="color:var(--t2);margin:0;font-size:15px">Your smart fitness toolkit</p>
+<p style="color:var(--t2);margin:0;font-size:13px;line-height:2">محاسبه‌گرهای تناسب اندام، آموزش حرکات و پیگیری پیشرفت شما<br>در یک اپلیکیشن سبک و ساده</p>
+<button class="pri" style="width:100%;max-width:320px;margin-top:14px;flex:none" id="go1" dir="ltr">Get Started</button>
+<button class="sec" style="width:100%;max-width:320px;flex:none" onclick="go('qr')">اسکن QR برای باز کردن در گوشی</button></div>`;
+$('#go1').onclick=()=>{sv('fitplus_seen',1);hap('light');go('')}}
+function qrPage(){tk++;const u0=/^https?:/.test(location.href)?location.href.split('#')[0]:'';
+app.innerHTML=`<div class="top"><button class="back" onclick="go(SEEN()?'me':'welcome')">→ بازگشت</button></div><div class="top"><h2>QR code اپ Fit Plus</h2></div>
+<div class="res" style="margin-top:0;text-align:center"><div id="qb" style="background:#fff;border-radius:14px;padding:10px;max-width:260px;margin:0 auto"></div><p>با دوربین گوشی اسکن کنید تا اپ مستقیم باز شود.</p></div>
+<div class="f" style="margin-top:14px"><label>آدرس اپ (لینک سایت یا لینک مینی‌اپ تلگرام)</label><input id="qu" dir="ltr" inputmode="url" value="${u0}" placeholder="https://your-site.netlify.app"></div>
+<div class="act"><button class="pri" id="qc" type="button">کپی لینک</button><button class="sec" id="qs" type="button">اشتراک</button></div>
+<p class="dis" style="border:0">پس از انتشار روی Netlify، این صفحه خودکار آدرس واقعی اپ را در QR می‌گذارد. اگر فایل را به‌صورت محلی باز کرده‌اید، آدرس منتشرشده را بالا وارد کنید. برای دسترسی سریع، پس از باز شدن در مرورگر گوشی گزینه «افزودن به صفحه اصلی» را بزنید.</p>`;
+const draw=()=>{const u=$('#qu').value.trim(),b=$('#qb');b.innerHTML=!u?'<p style="color:#555;font-size:13px">آدرس اپ را وارد کنید</p>':(qr(u)||'<p style="color:#555;font-size:13px">آدرس بیش از حد طولانی است (حداکثر ۱۳۴ نویسه)</p>')};
+$('#qu').oninput=draw;draw();$('#qc').onclick=()=>{try{navigator.clipboard.writeText($('#qu').value);$('#qc').textContent='کپی شد ✓'}catch(e){$('#qu').select()}};$('#qs').onclick=()=>share('Fit Plus: '+$('#qu').value)}
+
+Object.assign(IC,{sw:'<circle cx="12" cy="14" r="7"/><path d="M12 14V10M10 3h4M18 6l1.5-1.5"/>',rt:'<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/>',hiit:'<path d="M3 12h4l2-6 4 12 2-6h6"/>',rm:'<path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/>',pace:'<path d="M4 20l5-9 4 3 5-8"/><circle cx="19" cy="4" r="1.5"/>'});
+const TOOLS=[{id:'sw',t:'کرنومتر',d:'زمان‌سنج با ثبت دور'},{id:'rt',t:'تایمر استراحت',d:'استراحت بین ست‌ها'},{id:'hiit',t:'تایمر HIIT',d:'کار/استراحت و دور'},{id:'rm',t:'یک تکرار بیشینه',d:'برآورد 1RM با Epley و Brzycki'},{id:'pace',t:'پیس و سرعت',d:'دویدن و پیاده‌روی'}];
+const toolsGrid=()=>`<h3 style="margin:22px 2px 10px;font-size:15px;color:var(--t2)">ابزارهای تمرین</h3><div class="grid">${TOOLS.map(t=>`<button class="card" onclick="go('${t.id}')"><div class="ico">${ic(t.id)}</div><b>${t.t}</b><span>${t.d}</span></button>`).join('')}</div>`;
+const p2=n=>(n<10?'۰':'')+fa(n),mm=s=>p2(Math.floor(s/60))+':'+p2(s%60);
+const shell=(id,t,b)=>`<div class="top"><button class="back" onclick="go('${id==='rm'||id==='pace'?'calc':'tools'}')">→ ${id==='rm'||id==='pace'?'ماشین‌حساب‌ها':'ابزارها'}</button></div><div class="top"><div class="ico">${ic(id)}</div><h2>${t}</h2></div>${b}`;
+const note=(t,r)=>`<p class="dis" style="margin-top:14px">${t}${r?'<br>منبع: '+r.map(L).join(' · '):''}</p>`;
+let AC,FX=ld('fitplus_fx',{s:1,v:1});
+const beep=(f=880,d=.15)=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}};
+const vib=x=>{try{navigator.vibrate&&navigator.vibrate(x)}catch(e){}};
+const alertEnd=()=>{if(FX.s)[0,350,700].forEach(t=>setTimeout(()=>beep(990,.25),t));if(FX.v)vib([300,120,300,120,500]);hap('success')};
+const fxBox=()=>`<div class="f"><label>هشدار پایان (در برخی دستگاه‌ها لرزش پشتیبانی نمی‌شود)</label><div class="seg" id="fx"><button type="button" data-k="s" class="${FX.s?'on':''}">🔊 صدا</button><button type="button" data-k="v" class="${FX.v?'on':''}">📳 لرزش</button></div></div>`;
+const bindFx=()=>document.querySelectorAll('#fx button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;FX[k]=FX[k]?0:1;sv('fitplus_fx',FX);b.classList.toggle('on',!!FX[k]);if(FX[k])k==='s'?beep(660,.1):vib(80)});
+function seq(ph,cb){let t0=0,acc=0,run=false,last=-1,iv;
+const tick=()=>{if(!document.getElementById(cb.id)){clearInterval(iv);run=false;return}const e=acc+(run?Date.now()-t0:0);let s=0,k=0;while(k<ph.length&&e>=s+ph[k].d*1000){s+=ph[k].d*1000;k++}
+if(k>=ph.length){clearInterval(iv);run=false;acc=0;last=-1;cb.done();return}
+if(k!==last){last=k;cb.phase(k,ph[k])}cb.tick(k,Math.ceil((s+ph[k].d*1000-e)/1000),(e-s)/(ph[k].d*1000))};
+return{start(){if(run)return;t0=Date.now();run=true;clearInterval(iv);iv=setInterval(tick,100);tick()},pause(){if(!run)return;acc+=Date.now()-t0;run=false;clearInterval(iv)},reset(){clearInterval(iv);run=false;acc=0;last=-1},get run(){return run}}}
+function swPage(){tk++;let acc=0,t0=0,run=false,laps=[],last=0;
+const now=()=>acc+(run?performance.now()-t0:0),f=ms=>{const t=Math.floor(ms/10),h=Math.floor(t/360000);return(h?p2(h)+':':'')+p2(Math.floor(t/6000)%60)+':'+p2(Math.floor(t/100)%60)+'.'+p2(t%100)};
+app.innerHTML=shell('sw','کرنومتر',`<div class="res" style="margin-top:0;text-align:center"><div class="tm" id="sd" dir="ltr">${f(0)}</div><div class="act"><button class="pri" id="s1">شروع</button><button class="sec" id="s2" disabled>دور</button><button class="sec" id="s3">بازنشانی</button></div></div><div id="sl"></div>${note('کرنومتر بر پایه ساعت دستگاه کار می‌کند و با بسته‌شدن صفحه یا خاموش‌شدن صفحه‌نمایش ممکن است متوقف شود. برای ثبت زمان رسمی از ابزار تخصصی استفاده کنید.')}`);
+const rl=()=>{$('#sl').innerHTML=laps.length?`<div class="res" style="margin-top:12px;padding:12px 16px"><div class="rows" style="border:0;margin:0">${laps.map(l=>`<div><span>دور ${fa(l.n)}</span><b dir="ltr">${f(l.l)} · ${f(l.t)}</b></div>`).join('')}</div></div>`:''};
+const iv=setInterval(()=>{if(!$('#sd'))return clearInterval(iv);$('#sd').textContent=f(now())},33);
+$('#s1').onclick=()=>{if(run){acc+=performance.now()-t0;run=false;$('#s1').textContent='ادامه';$('#s2').disabled=true}else{t0=performance.now();run=true;$('#s1').textContent='توقف';$('#s2').disabled=false}hap('light')};
+$('#s2').onclick=()=>{const t=now();laps.unshift({n:laps.length+1,l:t-last,t});last=t;rl();hap('light')};
+$('#s3').onclick=()=>{run=false;acc=0;last=0;laps=[];$('#s1').textContent='شروع';$('#s2').disabled=true;$('#sd').textContent=f(0);rl()}}
+function restPage(){tk++;const P=[30,60,90,120,180];let sec=ld('fitplus_rest',90),S=null,lr=0;
+app.innerHTML=shell('rt','تایمر استراحت',`<div class="res" style="margin-top:0;text-align:center"><div class="tm" id="rd" dir="ltr">${mm(sec)}</div><div class="bar"><i id="rb"></i></div><div class="act"><button class="pri" id="r1">شروع</button><button class="sec" id="r2">بازنشانی</button></div></div>
+<div class="f" style="margin-top:14px"><label>مدت استراحت</label><div class="seg" id="rp">${P.map(x=>`<button type="button" data-v="${x}" class="${x==sec?'on':''}">${fa(x)}″</button>`).join('')}</div></div>
+<div class="f"><label>یا مدت دلخواه (ثانیه، ۵ تا ۹۰۰)</label><input id="rc" inputmode="numeric" placeholder="مثلاً ۴۵"><span class="er" id="re"></span></div>${fxBox()}
+${note('راهنمای ACSM (۲۰۰۹) برای تمرین با وزنه: حدود ۱ تا ۲ دقیقه برای ست‌های ۶ تا ۱۲ تکرار، حداقل ۳ دقیقه برای بارهای سنگین (۱ تا ۶ تکرار بیشینه) در سطح پیشرفته، ۲ تا ۳ دقیقه برای تمرین توان و کمتر از ۹۰ ثانیه برای استقامت عضلانی. این‌ها توصیه‌های کلی‌اند و به هدف و آمادگی شما بستگی دارند.',[['ACSM Position Stand، ۲۰۰۹','https://pubmed.ncbi.nlm.nih.gov/19204579/']])}`);
+const setS=v=>{sec=v;sv('fitplus_rest',v);S&&S.reset();S=null;$('#rd').textContent=mm(v);$('#rb').style.width='0';$('#r1').textContent='شروع'};
+const mk=()=>seq([{d:sec}],{id:'rd',phase(){},tick(k,r,pr){$('#rd').textContent=mm(r);$('#rb').style.width=pr*100+'%';if(r<=3&&r>0&&r!==lr){lr=r;if(FX.s)beep(660,.08)}},done(){$('#rd').textContent=mm(0);$('#rb').style.width='100%';alertEnd();$('#r1').textContent='شروع'}});
+$('#r1').onclick=()=>{beep(1,.01);if(!S)S=mk();if(S.run){S.pause();$('#r1').textContent='ادامه'}else{S.start();$('#r1').textContent='توقف'}};
+$('#r2').onclick=()=>setS(sec);
+$('#rp').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('#rp').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('#rc').value='';$('#re').textContent='';setS(+b.dataset.v)});
+$('#rc').oninput=e=>{const v=+norm(e.target.value);if(e.target.value.trim()==='')return $('#re').textContent='';if(!Number.isInteger(v)||v<5||v>900)return $('#re').textContent='عددی صحیح بین ۵ تا ۹۰۰ وارد کنید.';$('#re').textContent='';$('#rp').querySelectorAll('button').forEach(x=>x.classList.remove('on'));setS(v)};bindFx()}
+function hiitPage(){tk++;const D=ld('fitplus_hiit',{w:30,r:30,n:10}),PR=[['تاباتا',20,10,8],['۳۰/۳۰',30,30,10],['۴۰/۲۰',40,20,10],['۴۵/۱۵',45,15,12]];let S=null;
+app.innerHTML=shell('hiit','تایمر HIIT',`<div class="res" style="margin-top:0;text-align:center"><div id="hl" style="color:var(--t2);font-size:15px">آماده</div><div class="tm" id="hd" dir="ltr">${mm(D.w)}</div><div id="hr" style="color:var(--t2);font-size:14px">دور ${fa(1)} از ${fa(D.n)}</div><div class="bar"><i id="hb"></i></div><div class="act"><button class="pri" id="h1">شروع</button><button class="sec" id="h2">بازنشانی</button></div></div>
+<div class="f" style="margin-top:14px"><label>الگوهای آماده (کار/استراحت × دور)</label><div class="seg" id="hp">${PR.map((x,i)=>`<button type="button" data-i="${i}">${x[0]}</button>`).join('')}</div></div>
+<div style="display:flex;gap:8px"><div class="f" style="flex:1"><label>کار (ثانیه)</label><input id="hw" inputmode="numeric" value="${D.w}"></div><div class="f" style="flex:1"><label>استراحت (ثانیه)</label><input id="hs" inputmode="numeric" value="${D.r}"></div><div class="f" style="flex:1"><label>تعداد دور</label><input id="hn" inputmode="numeric" value="${D.n}"></div></div><span class="er" id="he"></span>
+<div class="rows"><div><span>مدت کل تمرین (+۵ ثانیه آماده‌سازی)</span><b id="ht" dir="ltr"></b></div></div>${fxBox()}
+${note('HIIT شامل تناوب‌هایی از فعالیت شدید و دوره‌های ریکاوری است و برنامه‌ریزی آن به چند متغیر (شدت و مدت کار و استراحت، تعداد تکرار و غیره) بستگی دارد. الگوهای آماده فقط نقطه شروع‌اند و مقدار مناسب به آمادگی و هدف شما بستگی دارد. با گرم‌کردن شروع کنید و در صورت بیماری قلبی یا شرایط خاص با پزشک مشورت کنید.',[['Buchheit و Laursen، ۲۰۱۳ (بخش ۱)','https://pubmed.ncbi.nlm.nih.gov/23539308/'],['Buchheit و Laursen، ۲۰۱۳ (بخش ۲)','https://pubmed.ncbi.nlm.nih.gov/23832851/']])}`);
+const rd=()=>{const w=+norm($('#hw').value),r=+norm($('#hs').value),n=+norm($('#hn').value);return Number.isInteger(w)&&w>=5&&w<=600&&Number.isInteger(r)&&r>=0&&r<=600&&Number.isInteger(n)&&n>=1&&n<=99?{w,r,n}:null};
+const upd=()=>{const v=rd();$('#he').textContent=v?'':'کار ۵ تا ۶۰۰ ثانیه، استراحت ۰ تا ۶۰۰ ثانیه و دور ۱ تا ۹۹ (اعداد صحیح).';$('#ht').textContent=v?mm(v.n*v.w+(v.n-1)*v.r):'—';if(v){sv('fitplus_hiit',v);if(!S){$('#hd').textContent=mm(v.w);$('#hr').textContent=`دور ${fa(1)} از ${fa(v.n)}`}}};
+['hw','hs','hn'].forEach(i=>$('#'+i).oninput=()=>{S&&S.reset();S=null;$('#h1').textContent='شروع';upd()});
+$('#hp').querySelectorAll('button').forEach(b=>b.onclick=()=>{const x=PR[+b.dataset.i];$('#hw').value=x[1];$('#hs').value=x[2];$('#hn').value=x[3];S&&S.reset();S=null;$('#h1').textContent='شروع';upd()});
+const L2={prep:['آماده‌سازی','var(--t2)'],work:['تمرین!','var(--ac)'],rest:['استراحت','#6ab7ff']};let lr=0;
+const mk=v=>{const a=[{n:'prep',d:5,r:1}];for(let r=1;r<=v.n;r++){a.push({n:'work',d:v.w,r});if(r<v.n&&v.r>0)a.push({n:'rest',d:v.r,r})}
+return seq(a,{id:'hd',phase(k,x){const l=L2[x.n];$('#hl').textContent=l[0];$('#hl').style.color=l[1];$('#hr').textContent=`دور ${fa(x.r)} از ${fa(v.n)}`;lr=0;if(FX.s&&k)beep(x.n==='work'?988:523,.25);if(FX.v&&k)vib(x.n==='work'?[200]:[100,60,100])},tick(k,r,pr){$('#hd').textContent=mm(r);$('#hb').style.width=pr*100+'%';if(r<=3&&r>0&&r!==lr){lr=r;if(FX.s)beep(660,.08)}},done(){$('#hl').textContent='پایان 🎉';$('#hd').textContent=mm(0);$('#hb').style.width='100%';alertEnd();S=null;$('#h1').textContent='شروع'}})};
+$('#h1').onclick=()=>{beep(1,.01);if(!S){const v=rd();if(!v)return upd();S=mk(v)}if(S.run){S.pause();$('#h1').textContent='ادامه'}else{S.start();$('#h1').textContent='توقف'}};
+$('#h2').onclick=()=>{S&&S.reset();S=null;$('#h1').textContent='شروع';$('#hl').textContent='آماده';$('#hl').style.color='var(--t2)';$('#hb').style.width='0';upd()};upd();bindFx()}
+function rmPage(){tk++;const FM={epley:['Epley','w × (1 + r ÷ 30)',(w,r)=>w*(1+r/30)],brzycki:['Brzycki','w × 36 ÷ (37 − r)',(w,r)=>w*36/(37-r)],lander:['Lander','100·w ÷ (101.3 − 2.67123·r)',(w,r)=>100*w/(101.3-2.67123*r)],lombardi:['Lombardi','w × r^0.10',(w,r)=>w*Math.pow(r,.1)]};let fk=ld('fitplus_rmf','epley');if(!FM[fk])fk='epley';
+app.innerHTML=shell('rm','یک تکرار بیشینه (1RM)',`<div style="display:flex;gap:8px"><div class="f" style="flex:1"><label>وزنه (کیلوگرم)</label><input id="rw" inputmode="decimal" placeholder="مثلاً ۱۰۰"></div><div class="f" style="flex:1"><label>تعداد تکرار (۱ تا ۱۲)</label><input id="rr" inputmode="numeric" placeholder="مثلاً ۵"></div></div>
+<div class="f"><label>فرمول</label><div class="seg" id="rf">${Object.keys(FM).map(k=>`<button type="button" data-k="${k}" class="${k===fk?'on':''}">${FM[k][0]}</button>`).join('')}</div></div><div id="ro"></div>
+${note('این مقدار فقط یک برآورد است، نه اندازه‌گیری مستقیم. معادلات Epley (۱۹۸۵) و Brzycki (۱۹۹۳) رایج‌اند و با 1RM واقعی همبستگی بالایی دارند، اما خطای مطلق می‌تواند قابل‌توجه باشد؛ دقت در کمتر از ۱۰ تکرار بهتر است، و در یک پژوهش همه معادلات 1RM ددلیفت را ۹ تا ۱۴٪ کمتر برآورد کردند. ست باید با فرم درست و نزدیک به ناتوانی انجام شده باشد. برای تست واقعی 1RM از مربی کمک بگیرید.',[['Mayhew و همکاران، ۲۰۰۸ (JSCR)','https://pubmed.ncbi.nlm.nih.gov/18714230/'],['Eston و Evans، ۲۰۰۹ (JSSM)','https://pmc.ncbi.nlm.nih.gov/articles/PMC3761544']])}`);
+const calc=()=>{const o=$('#ro');if(!$('#rw').value.trim()&&!$('#rr').value.trim())return o.innerHTML='';const w=+norm($('#rw').value),r=+norm($('#rr').value);
+if(!(w>=1&&w<=600)||!Number.isInteger(r)||r<1||r>12)return o.innerHTML='<p class="dis" style="border:0;color:var(--er)">وزنه را بین ۱ تا ۶۰۰ کیلوگرم و تکرار را عددی صحیح بین ۱ تا ۱۲ وارد کنید.</p>';
+const val=k=>r===1?w:FM[k][2](w,r),m=val(fk),q=x=>fa(Math.round(x*2)/2,1);
+o.innerHTML=`<div class="res"><div class="big">${q(m)}<span class="u">کیلوگرم</span></div><div class="tag">برآورد 1RM با فرمول ${FM[fk][0]}</div><p dir="ltr" style="text-align:left">1RM = ${FM[fk][1]}<br>w = ${w} kg, r = ${r}</p>${r===1?'<p>با یک تکرار، همان وزنه به‌عنوان 1RM در نظر گرفته می‌شود.</p>':''}<div class="rows">${Object.keys(FM).map(k=>`<div><span>${FM[k][0]}</span><b>${q(val(k))} kg</b></div>`).join('')}</div><p style="margin-bottom:0">درصدهای کاری از این برآورد:</p><div class="rows">${[90,80,70,60].map(x=>`<div><span>${fa(x)}٪</span><b>${q(m*x/100)} kg</b></div>`).join('')}</div></div>`};
+$('#rw').oninput=$('#rr').oninput=calc;$('#rf').querySelectorAll('button').forEach(b=>b.onclick=()=>{fk=b.dataset.k;sv('fitplus_rmf',fk);$('#rf').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));calc()})}
+function pacePage(){tk++;let md=ld('fitplus_pm','pace'),un=ld('fitplus_pu','km');const inp=(id,ph)=>`<input id="${id}" inputmode="decimal" placeholder="${ph}" style="flex:1;min-width:0">`,sg=(id,a)=>`<div class="seg" id="${id}">${a.map(([v,t])=>`<button type="button" data-v="${v}">${t}</button>`).join('')}</div>`;
+app.innerHTML=shell('pace','پیس و سرعت (دویدن و پیاده‌روی)',`<div class="f"><label>چه چیزی محاسبه شود؟</label>${sg('pmd',[['pace','پیس و سرعت'],['time','زمان'],['dist','مسافت']])}</div><div class="f"><label>واحد</label>${sg('pu',[['km','کیلومتر'],['mi','مایل']])}</div>
+<div class="f" data-g="d"><label>مسافت (<span class="ul"></span>)</label>${inp('pd','مثلاً ۵')}</div><div class="f" data-g="t"><label>زمان</label><div style="display:flex;gap:8px">${inp('th','ساعت')}${inp('tn','دقیقه')}${inp('ts','ثانیه')}</div></div>
+<div class="f" data-g="p"><label>پیس (دقیقه و ثانیه به‌ازای هر <span class="ul"></span>)</label><div style="display:flex;gap:8px">${inp('pm1','دقیقه')}${inp('ps','ثانیه')}</div></div><div id="po"></div>
+${note('محاسبه‌ها بر پایه ریاضی ساده‌اند (پیس = زمان ÷ مسافت، سرعت = مسافت ÷ زمان) و پیس ثابت در کل مسافت فرض می‌شود. زمان و پیس واقعی به شیب مسیر، هوا، خستگی و خطای GPS بستگی دارد و پیش‌بینی زمان مسابقه نیست. هر مایل برابر ۱٫۶۰۹۳۴۴ کیلومتر است.')}`);
+const g=id=>{const v=$('#'+id).value.trim();return v===''?0:+norm(v)},ps=x=>{x=Math.round(x);return fa(Math.floor(x/60))+':'+p2(x%60)},hms=x=>{x=Math.round(x);return fa(Math.floor(x/3600))+':'+p2(Math.floor(x/60)%60)+':'+p2(x%60)};
+const calc=()=>{const o=$('#po');if(!['pd','th','tn','ts','pm1','ps'].some(i=>$('#'+i).value.trim()!==''))return o.innerHTML='';const e=m=>o.innerHTML=`<p class="dis" style="border:0;color:var(--er)">${m}</p>`;
+const d=g('pd'),T=g('th')*3600+g('tn')*60+g('ts'),P=g('pm1')*60+g('ps');
+if([d,g('th'),g('tn'),g('ts'),g('pm1'),g('ps')].some(x=>isNaN(x)||x<0))return e('فقط اعداد مثبت وارد کنید.');
+if(g('tn')>59||g('ts')>59||g('pm1')>59||g('ps')>59||g('th')>99)return e('دقیقه و ثانیه باید کمتر از ۶۰ باشند.');
+let D=d,TT=T,PP=P;
+if(md==='pace'){if(d<.1||d>1000||T<1)return e('مسافت (حداقل ۰٫۱) و زمان را وارد کنید.');PP=T/d}else if(md==='time'){if(d<.1||d>1000||P<60)return e('مسافت و پیس (حداقل ۱:۰۰) را وارد کنید.');TT=d*P}else{if(T<1||P<60)return e('زمان و پیس (حداقل ۱:۰۰) را وارد کنید.');D=T/P}
+const u=un==='km'?'km':'mi',ou=un==='km'?'mi':'km',ox=un==='km'?1.609344:1/1.609344,sp=3600/PP,main=md==='pace'?ps(PP)+' /'+u:md==='time'?hms(TT):fa(D,2)+' '+u;
+o.innerHTML=`<div class="res"><div class="big" dir="ltr">${main}</div><div class="rows"><div><span>پیس</span><b dir="ltr">${ps(PP)} /${u}</b></div><div><span>سرعت</span><b dir="ltr">${fa(sp,2)} ${u}/h</b></div><div><span>مسافت</span><b>${fa(D,2)} ${u}</b></div><div><span>زمان</span><b dir="ltr">${hms(TT)}</b></div><div><span>معادل در ${ou}</span><b dir="ltr">${ps(PP*ox)} /${ou} · ${fa(sp/ox,2)} ${ou}/h</b></div></div></div>`};
+const sync=()=>{const hid={pace:'p',time:'t',dist:'d'}[md];document.querySelectorAll('[data-g]').forEach(x=>x.hidden=x.dataset.g===hid);document.querySelectorAll('.ul').forEach(x=>x.textContent=un==='km'?'کیلومتر':'مایل');$('#pmd').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===md));$('#pu').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===un));calc()};
+$('#pmd').querySelectorAll('button').forEach(b=>b.onclick=()=>{md=b.dataset.v;sv('fitplus_pm',md);sync()});$('#pu').querySelectorAll('button').forEach(b=>b.onclick=()=>{un=b.dataset.v;sv('fitplus_pu',un);sync()});
+['pd','th','tn','ts','pm1','ps'].forEach(i=>$('#'+i).oninput=calc);sync()}
+const toolPage=id=>({sw:swPage,rt:restPage,hiit:hiitPage,rm:rmPage,pace:pacePage})[id]();
+
+const CATS=[
+['chest','سینه','Chest','🏋️',`Barbell Bench Press=پرس سینه هالتر|Dumbbell Bench Press=پرس سینه دمبل|Incline Barbell Press=پرس بالا سینه هالتر|Incline Dumbbell Press=پرس بالا سینه دمبل|Decline Bench Press=پرس زیر سینه هالتر|Decline Dumbbell Press=پرس زیر سینه دمبل|Dumbbell Fly=فلای دمبل|Incline Dumbbell Fly=فلای بالا سینه دمبل|Cable Crossover=کراس‌اور کابل|High Cable Crossover=کراس‌اور کابل بالا|Low Cable Crossover=کراس‌اور کابل پایین|Chest Press Machine=پرس سینه دستگاه|Pec Deck=قفسه سینه دستگاه (پک دک)|Push-Up=شنا|Close-Grip Push-Up=شنا دست جمع|Chest Dip=پارالل سینه|Dumbbell Pullover=پولاور دمبل|Smith Machine Bench Press=پرس سینه اسمیت`],
+['back','پشت و زیربغل','Back and Lats','🧗',`Wide-Grip Pull-Up=بارفیکس دست باز|Close-Grip Pull-Up=بارفیکس دست جمع|Chin-Up=بارفیکس زیردست|Lat Pulldown=زیربغل سیم‌کش|Wide-Grip Lat Pulldown=زیربغل سیم‌کش دست باز|Close-Grip Lat Pulldown=زیربغل سیم‌کش دست جمع|Reverse-Grip Pulldown=زیربغل سیم‌کش زیردست|Seated Cable Row=روئینگ کابل نشسته|Bent-Over Barbell Row=زیربغل خم هالتر|One-Arm Dumbbell Row=زیربغل تک‌دست دمبل|Dumbbell Row=زیربغل دمبل|T-Bar Row=زیربغل تی‌بار|Machine Row=زیربغل دستگاه|Close-Grip Cable Row=زیربغل کابل دست جمع|Straight-Arm Pulldown=پول‌داون دست صاف|Deadlift=ددلیفت|Romanian Deadlift=ددلیفت رومانیایی|Sumo Deadlift=ددلیفت سومو|Back Extension=بک اکستنشن|Barbell Shrug=شراگ هالتر|Dumbbell Shrug=شراگ دمبل|Face Pull=فیس‌پول`],
+['shoulders','سرشانه','Shoulders','🤸',`Barbell Shoulder Press=پرس سرشانه هالتر|Dumbbell Shoulder Press=پرس سرشانه دمبل|Arnold Press=پرس آرنولد|Smith Machine Shoulder Press=پرس سرشانه اسمیت|Dumbbell Lateral Raise=نشر از جانب دمبل|Cable Lateral Raise=نشر از جانب کابل|Front Raise=نشر از جلو|Barbell Front Raise=نشر از جلو هالتر|Bent-Over Rear Delt Raise=نشر خم برای سرشانه خلفی|Reverse Pec Deck=پک دک معکوس|Face Pull=فیس‌پول|Barbell Upright Row=بالاکش هالتر|Dumbbell Upright Row=بالاکش دمبل|Lateral Raise Machine=نشر از جانب دستگاه|Band External Rotation=چرخش خارجی با کش|Y Raise=نشر وای (Y)`],
+['biceps','جلو بازو','Biceps','💪',`Barbell Curl=جلو بازو هالتر|EZ Bar Curl=جلو بازو هالتر ایزی|Dumbbell Curl=جلو بازو دمبل|Alternating Dumbbell Curl=جلو بازو دمبل متناوب|Hammer Curl=جلو بازو چکشی|Cross-Body Hammer Curl=جلو بازو چکشی ضربدری|Preacher Curl=جلو بازو پریچر|Incline Dumbbell Curl=جلو بازو دمبل روی نیمکت شیب‌دار|Concentration Curl=جلو بازو تمرکزی|Cable Curl=جلو بازو کابل|Single-Arm Cable Curl=جلو بازو کابل تک‌دست|Spider Curl=جلو بازو اسپایدر|Reverse Curl=جلو بازو معکوس|Zottman Curl=جلو بازو زاتمن|Machine Biceps Curl=جلو بازو دستگاه`],
+['triceps','پشت بازو','Triceps','🦾',`Rope Pushdown=پشت بازو سیم‌کش طناب|Straight Bar Pushdown=پشت بازو سیم‌کش میله صاف|Reverse-Grip Pushdown=پشت بازو سیم‌کش زیردست|Overhead Dumbbell Extension=پشت بازو دمبل بالای سر|Skull Crusher=پشت بازو خوابیده هالتر (اسکال کراشر)|Lying Dumbbell Extension=پشت بازو خوابیده دمبل|Triceps Kickback=کیک‌بک پشت بازو|Overhead Cable Extension=پشت بازو کابل بالای سر|Triceps Dip=دیپ پشت بازو|Bench Dip=دیپ روی نیمکت|Close-Grip Bench Press=پرس سینه دست جمع|Triceps Extension Machine=پشت بازو دستگاه|Single-Arm Pushdown=پشت بازو سیم‌کش تک‌دست`],
+['forearms','ساعد','Forearms','✊',`Wrist Curl=مچ‌خم|Reverse Wrist Curl=مچ‌خم معکوس|Seated Dumbbell Wrist Curl=مچ‌خم دمبل نشسته|Reverse Curl=جلو بازو معکوس|Hammer Curl=جلو بازو چکشی|Farmer's Walk=راه رفتن کشاورز|Static Hold=نگه‌داشتن ایستا (گریپ)|Dumbbell Pronation and Supination=چرخش ساعد با دمبل|Wrist Roller=رول مچ`],
+['abs','شکم و میان‌تنه','Abs and Core','🎯',`Crunch=کرانچ|Cable Crunch=کرانچ کابل|Reverse Crunch=کرانچ معکوس|Sit-Up=دراز و نشست|Lying Leg Raise=بالا آوردن پا خوابیده|Hanging Leg Raise=بالا آوردن پا آویزان|Hanging Knee Raise=بالا آوردن زانو آویزان|Plank=پلانک|Side Plank=پلانک جانبی|Russian Twist=چرخش روسی|Bicycle Crunch=کرانچ دوچرخه|V-Up=وی‌آپ|Cable Woodchopper=وودچاپر کابل|Ab Wheel Rollout=رول‌اوت چرخ شکم|Mountain Climber=کوهنورد|Dead Bug=دد باگ|Bird Dog=برد داگ|Hollow Body Hold=نگه‌داشتن هالو بادی|Abdominal Machine=شکم دستگاه`],
+['quads','جلو ران','Quadriceps','🦵',`Barbell Back Squat=اسکات هالتر پشت|Front Squat=اسکات جلو|Smith Machine Squat=اسکات اسمیت|Goblet Squat=اسکات گابلت|Hack Squat=هک اسکات|Leg Press=پرس پا|Leg Extension=جلو ران دستگاه|Forward Lunge=لانج جلو|Reverse Lunge=لانج عقب|Walking Lunge=لانج راه رفتن|Bulgarian Split Squat=اسپلیت اسکات بلغاری|Step-Up=استپ‌آپ|Sissy Squat=سیسی اسکات|Bodyweight Squat=اسکات با وزن بدن`],
+['hams','پشت ران','Hamstrings','🦿',`Lying Leg Curl=پشت ران خوابیده|Seated Leg Curl=پشت ران نشسته|Standing Leg Curl=پشت ران ایستاده|Romanian Deadlift=ددلیفت رومانیایی|Stiff-Leg Deadlift=ددلیفت پا صاف|Good Morning=گود مورنینگ|Nordic Curl=نوردیک کرل|Swiss Ball Leg Curl=پشت ران با توپ سوئیسی|Band Leg Curl=پشت ران با کش`],
+['glutes','سرین','Glutes','🔥',`Barbell Hip Thrust=هیپ تراست هالتر|Hip Thrust Machine=هیپ تراست دستگاه|Glute Bridge=گلوت بریج|Cable Glute Kickback=کیک‌بک سرین کابل|Glute Kickback Machine=کیک‌بک سرین دستگاه|Donkey Kick=دانکی کیک|Sumo Squat=اسکات سومو|Sumo Deadlift=ددلیفت سومو|Reverse Lunge=لانج عقب|Bulgarian Split Squat=اسپلیت اسکات بلغاری|Hip Abduction=ابداکشن ران|Lateral Band Walk=راه رفتن جانبی با کش|Clamshell=کلم‌شل`],
+['adab','نزدیک‌کننده و دورکننده ران','Adductors and Abductors','↔️',`Hip Adduction Machine=اداکشن ران دستگاه|Hip Abduction Machine=ابداکشن ران دستگاه|Cable Hip Adduction=اداکشن ران کابل|Cable Hip Abduction=ابداکشن ران کابل|Side-Lying Hip Abduction=ابداکشن ران خوابیده به پهلو|Side-Lying Hip Adduction=اداکشن ران خوابیده به پهلو|Banded Lateral Walk=راه رفتن جانبی با کش (بندد)`],
+['calves','ساق پا','Calves','🦶',`Standing Calf Raise=ساق پا ایستاده|Seated Calf Raise=ساق پا نشسته|Leg Press Calf Raise=ساق پا با دستگاه پرس پا|Dumbbell Calf Raise=ساق پا دمبل|Smith Machine Calf Raise=ساق پا اسمیت|Single-Leg Calf Raise=ساق پا تک‌پا|Tibialis Raise=ساق جلویی (تیبیالیس)`],
+['full','تمام‌بدن و ترکیبی','Full Body and Compound','🔄',`Deadlift=ددلیفت|Thruster=ثراستر|Clean and Press=کلین و پرس|Kettlebell Swing=سوینگ کتل‌بل|Burpee=برپی|Jump Squat=اسکات پرشی|Push Press=پوش پرس|Farmer's Walk=راه رفتن کشاورز|Lunge to Press=لانج به پرس|Kettlebell Snatch=اسنچ کتل‌بل`],
+['cardio','کاردیو','Cardio','❤️',`Treadmill=تردمیل|Stationary Bike=دوچرخه ثابت|Elliptical=الیپتیکال|Rowing Machine=روئینگ ماشین|Stair Climber=پله‌نورد|Jump Rope=طناب زدن|Running=دویدن|Brisk Walking=پیاده‌روی تند|Burpee=برپی|Jumping Jack=جامپینگ جک|Mountain Climber=کوهنورد`]];
+const DB={};CATS.forEach(c=>c[4].split('|').forEach(r=>{const[e,f]=r.split('='),id=e.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');(DB[id]=DB[id]||{id,en:e,fa:f,cats:[]}).cats.push(c[0])}));
+const XL=Object.values(DB),CI=k=>CATS.find(c=>c[0]===k);
+const AN={'barbell-back-squat':'squat','deadlift':'deadlift','barbell-bench-press':'bench','push-up':'pushup','barbell-shoulder-press':'ohp','bent-over-barbell-row':'row','forward-lunge':'lunge','dumbbell-curl':'curl'};
+const EQ=[[/barbell|ez bar|t-bar/i,'هالتر'],[/dumbbell/i,'دمبل'],[/cable/i,'کابل'],[/smith/i,'دستگاه اسمیت'],[/machine/i,'دستگاه'],[/band/i,'کش'],[/kettlebell/i,'کتل‌بل'],[/swiss ball/i,'توپ سوئیسی']];
+const eq=x=>{const q=EQ.find(r=>r[0].test(x.en));return q?q[1]:'نامشخص'};
+let LF=ld('fitplus_lf',[]),LR=ld('fitplus_lr',[]);
+const xrow=x=>`<button class="card" style="width:100%;flex-direction:row;align-items:center;gap:12px;margin-bottom:8px" onclick="go('x-${x.id}')"><div class="ico" style="font-size:20px">${CI(x.cats[0])[3]}</div><div style="flex:1"><b>${favIds().includes(x.id)?'★ ':''}${x.fa}</b><span dir="ltr" style="display:block;text-align:right">${x.en}</span></div></button>`;
+function libView(cat){tk++;const C0=cat&&CI(cat);if(cat&&!C0)return libView('');
+app.innerHTML=`<div class="top">${cat?`<button class="back" onclick="go('ex')">→ همه دسته‌ها</button>`:''}</div><div class="top"><h2>${C0?C0[3]+' '+C0[1]:'تمرین و کتابخانه حرکات'}</h2></div>${C0?`<p dir="ltr" style="color:var(--t2);margin:-8px 0 12px">${C0[2]}</p>`:''}
+<div class="f"><input id="lq" placeholder="جست‌وجو: نام فارسی یا انگلیسی حرکت"></div><div style="display:flex;gap:8px;align-items:flex-start"><div class="f" style="flex:1"><select id="le"><option value="">همه تجهیزات</option>${[...new Set(XL.map(eq))].map(e=>`<option>${e}</option>`).join('')}</select></div>${cat?'':`<div class="f" style="flex:1"><select id="lc"><option value="">همه گروه‌ها</option>${CATS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('')}</select></div>`}<button class="back" id="lf" type="button" style="height:48px" aria-label="فقط علاقه‌مندی‌ها">☆</button></div><div id="lo"></div>`;
+let fo=false;const draw=()=>{const q=$('#lq').value.trim().toLowerCase(),e=$('#le').value,c=cat||($('#lc')?$('#lc').value:'');
+const L=XL.filter(x=>(!c||x.cats.includes(c))&&(!e||eq(x)===e)&&(!fo||favIds().includes(x.id))&&(!q||x.fa.includes(q)||x.en.toLowerCase().includes(q)));
+if(!cat&&!q&&!e&&!c&&!fo){const sec=(t,a,em)=>!a.length&&em?`<h3 style="margin:16px 2px 8px;font-size:14px;color:var(--t2)">${t}</h3><div class="emp">${em}</div>`:a.length?`<h3 style="margin:16px 2px 8px;font-size:14px;color:var(--t2)">${t}</h3>${a.map(i=>xrow(DB[i])).join('')}`:'';
+$('#lo').innerHTML=`<button class="card rowc" type="button" style="margin-top:4px" onclick="go('anim')"><div class="ico">${ic('hiit')}</div><div style="flex:1"><b>آموزش‌های انیمیشنی</b><span style="display:block">${fa(EX.length)} حرکت اصلی با انیمیشن و آموزش مرحله‌به‌مرحله</span></div><span class="chev">‹</span></button><p class="dis" style="border:0;margin:0 0 6px">${fa(XL.length)} حرکت منحصربه‌فرد در ${fa(CATS.length)} دسته ثبت شده است.</p><h3 style="margin:16px 2px 8px;font-size:14px;color:var(--t2)">دسته‌ها</h3><div class="grid">${CATS.map(c=>`<button class="card" onclick="go('cat-${c[0]}')"><div class="ico" style="font-size:20px">${c[3]}</div><b>${c[1]}</b><span dir="ltr" style="text-align:right">${c[2]}</span><span>${fa(c[4].split('|').length)} حرکت</span></button>`).join('')}</div>${sec('علاقه‌مندی‌ها',favIds().filter(i=>DB[i]),'هنوز حرکتی را با ☆ ذخیره نکرده‌اید.')}${sec('اخیراً دیده‌شده',LR.filter(i=>DB[i]).slice(0,5),'با باز کردن هر حرکت، اینجا نمایش داده می‌شود.')}${note('آموزش فارسی کامل، تصویر و انیمیشن اختصاصی برای بیشتر حرکات هنوز در حال تکمیل است و وضعیت هر حرکت در صفحه خودش نشان داده می‌شود.')}`;return}
+$('#lo').innerHTML=`<p class="dis" style="border:0;margin:0 0 8px">${fa(L.length)} حرکت</p>${L.map(xrow).join('')||'<p class="dis" style="border:0">حرکتی پیدا نشد.</p>'}`};
+$('#lq').oninput=draw;$('#le').onchange=draw;if($('#lc'))$('#lc').onchange=draw;$('#lf').onclick=()=>{fo=!fo;$('#lf').textContent=fo?'★':'☆';draw()};draw()}
+function xPage(id){const x=DB[id];if(!x)return libView('');tk++;LR=[id,...LR.filter(i=>i!==id)].slice(0,8);sv('fitplus_lr',LR);const a=AN[id],c0=x.cats[0],fv=()=>favIds().includes(id)?'★':'☆';
+const st=(l,v)=>`<div><span>${l}</span><b>${v}</b></div>`;
+app.innerHTML=`<div class="top"><button class="back" onclick="go('cat-${c0}')">→ ${CI(c0)[1]}</button></div><div class="top"><h2 style="flex:1">${x.fa}</h2><button class="back" id="xf" type="button" aria-label="علاقه‌مندی">${fv()}</button></div><p dir="ltr" style="color:var(--t2);margin:-8px 0 12px">${x.en}</p>
+<div class="res" style="margin-top:0;padding:16px"><div>${x.cats.map(k=>`<a class="tag" style="text-decoration:none" href="#cat-${k}">${CI(k)[3]} ${CI(k)[1]}</a>`).join(' ')}</div><div class="rows">${st('گروه عضلانی (بر پایه دسته‌بندی)',x.cats.map(k=>CI(k)[1]).join('، '))}${st('تجهیزات (برآورد از نام)',eq(x))}${st('سطح و نوع (مرکب/ایزوله)','در انتظار بررسی')}</div></div>
+<div class="res" style="margin-top:12px;padding:16px"><b>وضعیت محتوا</b><div class="rows">${st('آموزش مرحله‌به‌مرحله فارسی','در انتظار تکمیل')}${st('تصویر آموزشی مجاز','در انتظار تکمیل')}${st('انیمیشن',a?'ترسیم ساده داخلی':'در انتظار تکمیل')}</div>${a?`<button class="pri" style="width:100%;margin-top:12px" onclick="FROM='x-${id}';go('ex-${a}')">مشاهده انیمیشن و آموزش این حرکت</button>`:''}</div>
+${note('اطلاعات این صفحه فقط نام و دسته‌بندی حرکت است. تجهیزات از روی نام انگلیسی برآورد شده و باید بررسی شود. رسانه یا متن آموزشی بدون منبع و مجوز اضافه نشده است.')}`;
+$('#xf').onclick=()=>{toggleFav(id);$('#xf').textContent=fv();hap('light')}}
+/* ===== Fit Plus v1.7: ساختار جدید ناوبری ===== */
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+let SR=ld('fitplus_sr',[]),U=ld('fitplus_use',{}),FROM='';
+const RAN={};Object.keys(AN).forEach(d=>RAN[AN[d]]=d);
+const favIds=()=>[...new Set([...LF,...FV.map(i=>RAN[i]).filter(Boolean)])];
+const toggleFav=id=>{if(!id)return;const on=favIds().includes(id),e=AN[id];if(on){LF=LF.filter(i=>i!==id);if(e)FV=FV.filter(i=>i!==e)}else{LF=[...LF,id];if(e&&!FV.includes(e))FV=[...FV,e]}sv('fitplus_lf',LF);sv('fitcalc_f',FV)};
+const ALLF=[...C.map(c=>({id:c.id,t:c.t,d:c.d})),...TOOLS],F=id=>ALLF.find(x=>x.id===id);
+const CALC_GROUPS=[['وضعیت بدن',['bmi','ideal','fat']],['انرژی و تغذیه',['bmr','tdee','pro','water']],['تمرین',['rm','pace']]],TOOL_IDS=['sw','rt','hiit'],ROOT=['','calc','ex','tools','me','welcome'];
+const QL={bmi:'BMI',bmr:'متابولیسم پایه',tdee:'کالری روزانه',fat:'چربی بدن',pro:'پروتئین',ideal:'وزن سالم',water:'آب روزانه',sw:'کرنومتر',rt:'تایمر استراحت',hiit:'تایمر HIIT',rm:'یک تکرار بیشینه',pace:'پیس و سرعت'};
+const rowCard=id=>{const f=F(id);return`<button class="card rowc" type="button" onclick="go('${id}')"><div class="ico">${ic(id)}</div><div style="flex:1"><b>${f.t}</b><span style="display:block">${f.d}</span></div><span class="chev">‹</span></button>`};
+const secH=(t,l,r)=>`<div class="sh"><h3>${t}</h3>${l?`<button class="lnk" type="button" onclick="go('${r}')">${l} ‹</button>`:''}</div>`;
+const emptyBox=(t,s,b,r)=>`<div class="emp"><b>${t}</b><br>${s}${b?`<br><button class="sec" type="button" style="flex:none;margin-top:10px" onclick="go('${r}')">${b}</button>`:''}</div>`;
+const savedList=(a,del)=>a.map(x=>`<div class="card rowc" style="padding:12px 14px"><button type="button" style="flex:1;background:none;border:0;color:inherit;text-align:right;padding:0" onclick="go('${x.id}')"><b>${x.t}</b><span style="display:block">${new Date(x.ts).toLocaleDateString('fa-IR')}${x.tag?' · '+x.tag:''}</span></button><b style="color:var(--ac)">${x.v}<small style="color:var(--t2);font-weight:400"> ${x.u}</small></b>${del?`<button class="back" type="button" data-d="${x.ts}" aria-label="حذف">✕</button>`:''}</div>`).join('');
+const saveRes=(c,r)=>{SR=SR.filter(x=>!(x.id===c.id&&x.v===r.v&&x.u===(r.u||'')));SR.unshift({id:c.id,t:c.t,v:r.v,u:r.u||'',tag:r.tag||'',ts:Date.now()});SR=SR.slice(0,30);sv('fitplus_sr',SR)};
+const ask=(m,cb)=>{try{if(TG&&TG.showConfirm){TG.showConfirm(m,ok=>{if(ok)cb()});return}}catch(e){}if(confirm(m))cb()};
+function backTo(){const id=location.hash.slice(1);if(id.startsWith('ex-'))return FROM||'anim';if(id.startsWith('x-')){const x=DB[id.slice(2)];return x?'cat-'+x.cats[0]:'ex'}if(/^(anim|cat-)/.test(id))return'ex';if(id==='rm'||id==='pace'||C.some(c=>c.id===id))return'calc';if(TOOL_IDS.includes(id))return'tools';if(id==='src'||id==='qr')return'me';return''}
+
+function home(){tk++;const hr=new Date().getHours(),g=hr<5?'شب بخیر':hr<12?'صبح بخیر':hr<17?'ظهر بخیر':hr<20?'عصر بخیر':'شب بخیر';let nm='';try{nm=TG.initDataUnsafe.user.first_name||''}catch(e){}
+const qk=[...new Set([...Object.keys(U).filter(k=>U[k]>=2&&F(k)).sort((a,b)=>U[b]-U[a]),'bmi','tdee','rt','sw'])].slice(0,4);
+const rc=['hiit','rm','pace'].filter(i=>!qk.includes(i)).slice(0,2),rec=LR.filter(i=>DB[i]).slice(0,3);
+app.innerHTML=`<div class="logo"><div class="mark">${LOGO}</div><div><h1>Fit <span style="color:var(--ac)">Plus</span></h1><p>ابزارهای هوشمند تناسب اندام</p></div></div>
+<div class="hero"><p>${g}${nm?'، '+esc(nm):''} 👋 خوش آمدید</p><h2>تناسب اندام، ساده و منظم</h2><p>محاسبه کنید، حرکت درست را یاد بگیرید و پیشرفت خود را دنبال کنید.</p></div>
+${dash()}
+<button class="card feat" type="button" onclick="go('ex')"><div class="ico">${ic('pro')}</div><div style="flex:1"><b style="font-size:17px">کتابخانه حرکات بدنسازی</b><span style="display:block">${fa(XL.length)} حرکت در ${fa(CATS.length)} دسته عضلانی با آموزش و انیمیشن</span></div><span class="chev">‹</span></button>
+${secH('دسترسی سریع')}<div class="qa">${qk.map(id=>`<button class="card" type="button" onclick="go('${id}')"><div class="ico">${ic(id)}</div><b>${QL[id]}</b></button>`).join('')}</div>
+${secH('اخیراً دیده‌شده','همه','ex')}${rec.length?rec.map(i=>xrow(DB[i])).join(''):emptyBox('هنوز حرکتی ندیده‌اید','با باز کردن هر حرکت، اینجا برای دسترسی سریع‌تر نمایش داده می‌شود.','رفتن به کتابخانه حرکات','ex')}
+${secH('پیشنهاد برای شما')}${rc.map(rowCard).join('')}
+<footer>${DIS}<br>Fit Plus نسخه ۱٫۷</footer>`}
+
+function calcHub(){tk++;app.innerHTML=`<div class="top"><h2>ماشین‌حساب‌ها</h2></div><p class="pg-intro">یک ماشین‌حساب انتخاب کنید. قد، وزن و سن پروفایل شما به‌صورت خودکار وارد می‌شود.</p>${CALC_GROUPS.map(([t,ids])=>`<h3 class="gh">${t}</h3>${ids.map(rowCard).join('')}`).join('')}${SR.length?secH('آخرین نتایج ذخیره‌شده','همه','me')+savedList(SR.slice(0,2)):''}<footer>${DIS}</footer>`}
+
+function toolsHub(){tk++;app.innerHTML=`<div class="top"><h2>ابزارهای تمرین</h2></div><p class="pg-intro">زمان‌سنج‌هایی برای تمرین. صدا و لرزش پایان تایمرها را در تنظیمات پروفایل تغییر دهید.</p>${TOOL_IDS.map(rowCard).join('')}<div class="emp" style="margin-top:14px">یک تکرار بیشینه (1RM) و پیس دویدن در بخش ماشین‌حساب‌ها قرار دارند.<br><button class="sec" type="button" style="flex:none;margin-top:10px" onclick="go('calc')">رفتن به ماشین‌حساب‌ها</button></div>`}
+
+function mePage(){tk++;let nm='';try{nm=TG.initDataUnsafe.user.first_name||''}catch(e){}let TH=ld('fitplus_theme','auto');
+app.innerHTML=`<div class="top"><h2>پروفایل${nm?' '+esc(nm):''}</h2></div>
+<div class="res" style="margin-top:0;padding:16px"><b>اطلاعات شخصی</b><div id="pf" style="margin-top:12px">${['height','weight','age','gender','activity'].map(fld).join('')}</div></div>
+<div class="res" style="margin-top:12px;padding:16px"><b>اندازه‌های بدن (اختیاری)</b><p style="margin:4px 0 12px;font-size:13px">برای محاسبه درصد چربی بدن استفاده می‌شود.</p><div id="pm">${['waist','neck','hip'].map(fld).join('')}</div></div>
+<div id="sm"></div>
+<div class="res" style="margin-top:12px;padding:16px"><b>روند وزن</b><div id="ch"></div><div class="act"><button class="pri" id="lw" type="button">ثبت وزن امروز</button><button class="sec" id="cl" type="button">پاک کردن</button></div></div>
+<div class="res" style="margin-top:12px;padding:16px"><b>نتایج ذخیره‌شده</b><div id="sr" style="margin-top:10px"></div></div>
+<div class="res" style="margin-top:12px;padding:16px"><b>حرکات مورد علاقه</b><div id="fl" style="margin-top:10px"></div></div>
+<div class="res" style="margin-top:12px;padding:16px"><b>تنظیمات</b><div class="f" style="margin-top:12px"><label>پوسته</label><div class="seg" id="th">${[['auto','خودکار'],['dark','تیره'],['light','روشن']].map(([v,t])=>`<button type="button" data-v="${v}" class="${TH===v?'on':''}">${t}</button>`).join('')}</div></div>${fxBox()}
+<button class="card rowc" type="button" onclick="go('src')"><div style="flex:1"><b>منابع و روش محاسبه</b></div><span class="chev">‹</span></button>
+<button class="card rowc" type="button" onclick="go('qr')"><div style="flex:1"><b>QR code برای باز کردن اپ</b></div><span class="chev">‹</span></button>
+<button class="sec" id="rst" type="button" style="width:100%;color:var(--er)">پاک کردن همه داده‌ها</button>
+<p class="dis">داده‌ها فقط روی همین دستگاه ذخیره می‌شوند. حساب کاربری و همگام‌سازی ابری وجود ندارد.</p></div>`;
+document.querySelectorAll('#pf .f,#pm .f').forEach(el=>{const k=el.dataset.k;
+if(CH[k]){const sel=el.querySelector('select');if(sel)sel.onchange=()=>{V[k]=sel.value;save();sum()};el.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{V[k]=b.dataset.v;save();el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));if(k==='gender'){const h=$('#pm [data-k=hip]');if(h)h.hidden=V.gender!=='female'}hap('light');sum()})}
+else{const er=el.querySelector('.er');el.querySelector('input').oninput=e=>{V[k]=e.target.value;save();const x=num(k),[l,mn,mx]=NF[k];er.textContent=(e.target.value.trim()===''||(!isNaN(x)&&x>=mn&&x<=mx))?'':`مقدار ${l.split(' (')[0]} باید بین ${fa(mn)} تا ${fa(mx)} باشد.`;sum()}}});
+const rs=()=>{$('#sr').innerHTML=SR.length?savedList(SR,1)+`<button class="sec" id="sra" type="button" style="width:100%">پاک کردن همه نتایج</button>`:emptyBox('هنوز نتیجه‌ای ذخیره نکرده‌اید','در هر ماشین‌حساب پس از محاسبه، «ذخیره در پروفایل» را بزنید.','رفتن به ماشین‌حساب‌ها','calc');
+document.querySelectorAll('#sr [data-d]').forEach(b=>b.onclick=()=>{SR=SR.filter(x=>String(x.ts)!==b.dataset.d);sv('fitplus_sr',SR);rs()});const a=$('#sra');if(a)a.onclick=()=>ask('همه نتایج ذخیره‌شده پاک شود؟',()=>{SR=[];sv('fitplus_sr',SR);rs()})};
+const rf=()=>{const a=favIds().filter(i=>DB[i]);$('#fl').innerHTML=a.length?a.map(i=>xrow(DB[i])).join(''):emptyBox('هنوز حرکتی ذخیره نکرده‌اید','در صفحه هر حرکت ☆ را بزنید تا اینجا نمایش داده شود.','رفتن به کتابخانه حرکات','ex')};
+$('#lw').onclick=()=>{if(!okProf())return sum(1);logW();hap('success');chart()};
+$('#cl').onclick=()=>ask('همه وزن‌های ثبت‌شده پاک شود؟',()=>{HS=[];sv('fitcalc_h',HS);chart()});
+$('#th').querySelectorAll('button').forEach(b=>b.onclick=()=>{sv('fitplus_theme',b.dataset.v);applyTheme();$('#th').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+$('#rst').onclick=()=>ask('همه داده‌های ذخیره‌شده (پروفایل، وزن‌ها، علاقه‌مندی‌ها و تنظیمات) پاک شود؟',()=>{try{Object.keys(localStorage).filter(k=>/^fit(calc|plus)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}location.hash='';location.reload()});
+sum();chart();rs();rf();bindFx()}
+
+function route(){const id=location.hash.slice(1);if(id===cur)return;cur=id;const c=C.find(x=>x.id===id);
+if(F(id)){U[id]=(U[id]||0)+1;sv('fitplus_use',U)}
+TOOLS.some(t=>t.id===id)?toolPage(id):id==='welcome'?welcome():id==='qr'?qrPage():id==='me'?mePage():id==='src'?srcPage():id==='calc'?calcHub():id==='tools'?toolsHub():id==='anim'?exList():id==='ex'?libView(''):id.startsWith('cat-')?libView(id.slice(4)):id.startsWith('x-')?xPage(id.slice(2)):id.startsWith('ex-')?exPage(id.slice(3)):c?calc(c):home();
+scrollTo(0,0);$('#tb').hidden=id==='welcome';
+const tab=(C.some(x=>x.id===id)||id==='calc'||id==='rm'||id==='pace')?'calc':['sw','rt','hiit','tools'].includes(id)?'tools':(id==='me'||id==='src'||id==='qr')?'me':/^(ex|anim|cat-|x-)/.test(id)?'ex':'';
+document.querySelectorAll('#tb button').forEach(b=>{const on=b.dataset.t===tab;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+if(TG){try{ROOT.includes(id)?TG.BackButton.hide():TG.BackButton.show()}catch(e){}}}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^=http]');if(a&&TG&&TG.openLink){e.preventDefault();try{TG.openLink(a.href)}catch(x){location.href=a.href}}});
+if(!SEEN()&&!location.hash)location.hash='welcome';
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
